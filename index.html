@@ -10,7 +10,9 @@
 .crest{object-fit:contain;image-rendering:auto!important;filter:none!important}.badge .crest{filter:drop-shadow(0 3px 4px #0006)!important}.badge span,.chip b{overflow-wrap:anywhere}.plain{overflow-wrap:anywhere}#historic{margin-top:6px}label[for=historic]{margin-top:16px}dialog details summary{cursor:pointer}dialog nav{position:sticky;top:0;background:#171e29;z-index:4;padding:6px 0} </style><div class="row" style="width:min(1040px,94%);margin:16px auto 0"><small id="accountStatus">비회원 · 이 브라우저에 저장</small><button id="accountButton">로그인</button></div>
 <dialog id="accountDialog"><form id="accountForm" style="width:min(340px,75vw)"><div class="row"><strong>THE OWNER</strong><button type="button" onclick="this.closest('dialog').close()">닫기</button></div>
 <h2>구단주 로그인</h2><p>다른 기기에서도 내 구단을 이어서 운영하세요.</p>
+<button type="button" id="googleLogin" style="width:100%;background:white;color:#202124;border:1px solid #ddd;border-radius:24px;padding:12px">Google로 로그인</button>
+<small style="text-align:center;margin:14px 0">또는 이메일로 계속하기</small>
 <label>이메일<input id="mailInput" type="email" required autocomplete="username" style="width:100%"></label>
 <label>비밀번호<input id="passInput" type="password" required autocomplete="current-password" placeholder="회원가입 시 8자 이상" style="width:100%"></label>
 <p role="status" id="authNote"></p><div class="row"><button class="go" value="login">로그인</button><button value="signup">회원가입</button></div></form></dialog>
-<script src="./config.js"></script><script src="./account.js"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./game.js"></script></html>
+<script src="./config.js"></script><script src="./account.js?v=google1"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./game.js"></script></html>

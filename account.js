@@ -37,6 +37,18 @@ const Owner=(()=>{
   if(error)return show('로그아웃 실패 · 연결 확인')
   pending=null;location.reload()
  }
+ const google=el('googleLogin')
+ if(google)google.onclick=async()=>{
+  const controls=form.querySelectorAll('button')
+  controls.forEach(b=>b.disabled=true)
+  note.textContent='Google 로그인으로 이동 중…'
+  try{
+   const {data,error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname.replace(/index\.html$/,''),skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}})
+   if(error||new URL(data.url).origin!==url)throw Error()
+   location.assign(data.url)
+  }catch{note.textContent='Google 로그인에 연결하지 못했습니다. 다시 시도해 주세요.'}
+  finally{controls.forEach(b=>b.disabled=false)}
+ }
  form.onsubmit=async e=>{
   e.preventDefault()
   const signup=e.submitter?.value==='signup',email=el('mailInput').value.trim(),password=el('passInput').value
@@ -70,7 +82,10 @@ const Owner=(()=>{
    const {data,error}=await db.auth.getSession()
    if(error)throw error
    user=data.session?.user
-   if(!user){show('비회원 · 이 브라우저에 저장');btn.disabled=false;return guest()}
+   if(!user){
+    const failed=[location.search,location.hash].some(v=>new URLSearchParams((v||'').slice(1)).has('error'))
+    if(failed){history.replaceState(null,'',location.pathname);note.textContent='로그인이 취소되었거나 인증에 실패했습니다. 다시 시도해 주세요.';dialog.showModal()}
+    show('비회원 · 이 브라우저에 저장');btn.disabled=false;return guest()}
    btn.textContent='로그아웃';btn.onclick=logout;btn.disabled=false
    const result=await db.from('owner_saves').select('career,revision').eq('user_id',user.id).maybeSingle()
    if(result.error)throw result.error
