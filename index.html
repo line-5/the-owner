@@ -7,7 +7,18 @@
 .chip.GK{border-top-color:#ffd166!important}.chip.MF{border-top-color:#b6ed69!important}.chip.FW{border-top-color:#ff8188!important}
 .chip .ovr{font-size:19px;font-weight:900}.chip .pos{color:#afbdd0}.chip b{font-size:12px;max-width:100%;overflow:hidden;overflow-wrap:anywhere;text-align:center}
 .chip .bar{width:80%;height:4px;background:#ffffff26;border-radius:2px;margin-top:3px}.chip .bar span{display:block;height:100%;border-radius:2px}
-.crest{object-fit:contain;image-rendering:auto!important;filter:none!important}.badge .crest{filter:drop-shadow(0 3px 4px #0006)!important}.badge span,.chip b{overflow-wrap:anywhere}.plain{overflow-wrap:anywhere}#historic{margin-top:6px}label[for=historic]{margin-top:16px}dialog details summary{cursor:pointer}dialog nav{position:sticky;top:0;background:#171e29;z-index:4;padding:6px 0} </style><div class="row" style="width:min(1040px,94%);margin:16px auto 0"><small id="accountStatus">비회원 · 이 브라우저에 저장</small><button id="accountButton">로그인</button></div>
+.crest{object-fit:contain;image-rendering:auto!important;filter:none!important}.badge .crest{filter:drop-shadow(0 3px 4px #0006)!important}.badge span,.chip b{overflow-wrap:anywhere}.plain{overflow-wrap:anywhere}#historic{margin-top:6px}label[for=historic]{margin-top:16px}dialog details summary{cursor:pointer}dialog nav{position:sticky;top:0;background:#171e29;z-index:4;padding:6px 0} #gallery{background:radial-gradient(ellipse at 50% 40%,#44637066,transparent 69%);padding:10px 0}
+.award svg{filter:drop-shadow(0 7px 6px #0008)}.award.featured svg{filter:drop-shadow(0 0 12px #c0fc6138) drop-shadow(0 8px 6px #0009)}
+#gallery .row div{flex:1;text-align:center}#gallery .row button{padding:6px 12px}
+#app section{min-width:0}#app input,#app select{max-width:100%}
+.atlas{border-top:1px solid #ffffff25;margin:24px 0 4px;padding-top:20px}.atlas p{color:#c3d2d6}.atlas button{background:#132421;border:1px solid #93c982;color:#c0fc61}
+#qAtlas{margin:12px 0}#aResults button{text-align:left}.hero:has(#gallery){align-self:start}
+
+.resultTop{position:sticky;top:0;height:0;z-index:9;display:flex;justify-content:flex-end;overflow:visible}
+#pop .resultClose{width:40px;height:40px;min-width:40px;padding:0;display:grid;place-items:center;font:26px/1 Arial;border-radius:50%;border:1px solid #637085;background:#202c3c;color:white;box-shadow:0 3px 9px #0005}
+#pop .resultClose:hover,#pop .resultClose:focus-visible{background:#bcfa68;color:#132414}
+.resultTop+small,.resultTop+h2,.resultTop+small+h3{padding-right:48px}
+</style><div class="row" style="width:min(1040px,94%);margin:16px auto 0"><small id="accountStatus">비회원 · 이 브라우저에 저장</small><button id="accountButton">로그인</button></div>
 <dialog id="accountDialog"><form id="accountForm" style="width:min(340px,75vw)"><div class="row"><strong>THE OWNER</strong><button type="button" onclick="this.closest('dialog').close()">닫기</button></div>
 <h2>구단주 로그인</h2><p>다른 기기에서도 내 구단을 이어서 운영하세요.</p>
 <button type="button" id="googleLogin" style="width:100%;background:white;color:#202124;border:1px solid #ddd;border-radius:24px;padding:12px">Google로 로그인</button>
@@ -15,4 +26,4 @@
 <label>이메일<input id="mailInput" type="email" required autocomplete="username" style="width:100%"></label>
 <label>비밀번호<input id="passInput" type="password" required autocomplete="current-password" placeholder="회원가입 시 8자 이상" style="width:100%"></label>
 <p role="status" id="authNote"></p><div class="row"><button class="go" value="login">로그인</button><button value="signup">회원가입</button></div></form></dialog>
-<script src="./config.js"></script><script src="./account.js?v=google1"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./game.js"></script></html>
+<script src="./config.js"></script><script src="./account.js?v=google1"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./world.js"></script><script src="./game.js?v=23"></script></html>
