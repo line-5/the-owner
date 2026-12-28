@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),A=$('app'),D=$('pop'),key='owner_v19',ra
 const countries=['잉글랜드','독일','이탈리아'],titles=[['Premier League','Championship','League One','League Two'],['Bundesliga','2. Bundesliga','3. Liga','Regionalliga West'],['Serie A','Serie B','Serie C · A','Serie D · B']]
 const data=[["Liverpool|Arsenal|Man City|Chelsea|Newcastle|Aston Villa|Nottm Forest|Brighton|Bournemouth|Brentford|Fulham|Crystal Palace|Everton|West Ham|Man United|Wolves|Tottenham|Leeds|Burnley|Sunderland","Leicester|Ipswich|Southampton|Sheffield Utd|Coventry|Bristol City|Blackburn|Millwall|West Brom|Middlesbrough|Swansea|Sheffield Wed|Norwich|Watford|QPR|Portsmouth|Oxford Utd|Stoke|Derby|Preston|Hull|Birmingham|Wrexham|Charlton","Lincoln|Cardiff|Stockport|Bradford|Bolton|Stevenage|Luton|Plymouth|Huddersfield|Mansfield|Wycombe|Reading|Blackpool|Doncaster|Barnsley|Wigan|Burton|Peterborough|AFC Wimbledon|Leyton Orient|Exeter|Port Vale|Rotherham|Northampton","Bromley|Milton Keynes|Cambridge|Salford|Notts County|Chesterfield|Grimsby|Barnet|Swindon|Oldham|Crewe|Colchester|Walsall|Bristol Rovers|Fleetwood|Accrington|Gillingham|Cheltenham|Shrewsbury|Newport|Tranmere|Crawley|Harrogate|Barrow"],["Bayern München|Leverkusen|Frankfurt|Dortmund|Freiburg|Mainz|Leipzig|Bremen|Stuttgart|Gladbach|Wolfsburg|Augsburg|Union Berlin|St. Pauli|Hoffenheim|Heidenheim|Köln|Hamburg","Kiel|Bochum|Elversberg|Paderborn|Magdeburg|Düsseldorf|Kaiserslautern|Karlsruhe|Hannover|Nürnberg|Hertha BSC|Darmstadt|Fürth|Schalke|Münster|Braunschweig|Bielefeld|Dresden","Osnabrück|Cottbus|Essen|Duisburg|Rostock|Verl|Aachen|1860 München|Wehen|Mannheim|Viktoria Köln|Ingolstadt|Regensburg|Stuttgart II|Saarbrücken|Hoffenheim II|Havelse|Aue|Ulm|Schweinfurt","Fortuna Köln|Oberhausen|Schalke II|Gütersloh|Dortmund II|Mönchengladbach II|Siegen|Paderborn II|Bonner SC|Köln II|Lotte|Bocholt|Bochum II|Rödinghausen|Wiedenbrück|Wuppertal|Velbert|Düsseldorf II"],["Napoli|Inter|Atalanta|Juventus|Roma|Fiorentina|Lazio|Milan|Bologna|Como|Torino|Udinese|Genoa|Verona|Cagliari|Parma|Lecce|Sassuolo|Pisa|Cremonese","Empoli|Venezia|Monza|Spezia|Juve Stabia|Catanzaro|Cesena|Palermo|Bari|Südtirol|Modena|Carrarese|Reggiana|Mantova|Frosinone|Sampdoria|Padova|Avellino|Virtus Entella|Pescara","Vicenza|Union Brescia|Renate|Lecco|Trento|Cittadella|Lumezzane|Alcione|Arzignano|Giana Erminio|AlbinoLeffe|Inter U23|Novara|Pro Vercelli|Ospitaletto|Pergolettese|Dolomiti Bellunesi|Virtus Verona|Pro Patria|Triestina","Folgore Caratese|Casatese|Chievo|Milan Futuro|Leon|Brusaporto|Oltrepò|Villa Valle|Scanzorosciate|Virtus CiseranoBergamo|Caldiero|Real Calepina|Castellanzese|Pavia|Varesina|Breno|Nuova Sondrio|Vogherese"]];
 let s,tab=0,view=3,ci=0,filter=0,anim
-const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',head='<header><strong>◢ THE OWNER</strong><small>FOOTBALL MANAGEMENT　/　2.5　/　OWNER</small></header>',modal=h=>{D.innerHTML=h;D.scrollTop=0;if(!D.open)D.showModal()},closePop=()=>{clearInterval(anim);D.close()},safe=x=>x.trim().replace(/[<>&"'\x00-\x1f]/g,'')
+const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',head='<header><strong>◢ THE OWNER</strong><small>FOOTBALL MANAGEMENT　/　2.6　/　OWNER</small></header>',modal=h=>{D.innerHTML=h;D.scrollTop=0;if(!D.open)D.showModal()},closePop=()=>{clearInterval(anim);D.close()},safe=x=>x.trim().replace(/[<>&"'\x00-\x1f]/g,'')
 D.oncancel=e=>{e.preventDefault();if(D.querySelector('.dismiss'))closePop()}
 const honors=[['Premier League','FA Cup','EFL Cup','EFL Trophy','Community Shield'],['Bundesliga','DFB-Pokal','DFL-Supercup','Niederrheinpokal'],['Serie A','Coppa Italia','Supercoppa Italiana','Coppa Italia Serie C','Coppa Italia Serie D','Supercoppa Serie C','Scudetto Serie D']]
 let artNo=0
@@ -51,12 +51,12 @@ function captainPanel(l){
  return '<section class=armband><label for=leader><b>Ⓒ　구단 주장</b></label><select id=leader onchange="appoint(+this.value)">'+s.p.map((q,i)=>q.y?'':'<option value="'+i+'" '+(q===p?'selected':'')+'>'+q.n+' · '+q.p+' · '+q.a+'세</option>').join('')+'</select><small>'+(p===on?'이번 경기 선발 주장 · '+p.n:'선발 대행 · '+on.n)+'　/　주장이 빠지면 경험과 사기, 능력치로 대행을 정합니다.</small></section>'
 }
 
-function intro(){intro0();document.querySelector('button[onclick="start()"]').insertAdjacentHTML('beforebegin','<div id=regions></div><label>시작 리그</label><select id=sdiv onchange="teamList()"></select><label>시작 방식</label><select id=mode onchange="teamList()"><option value=create>내 구단 창단</option><option value=take>기존 구단 인수</option></select><p id=pickbox hidden>맡을 팀<select id=pick></select></p><label>희망 유소년 이름 · 선택</label><input id=newWish maxlength=18 placeholder="입단 후보마다 4% · 무료 체험"><br>');$('country').onchange=setupChoices;setupChoices()}
+function intro(){setup26();intro0();document.querySelector('button[onclick="start()"]').insertAdjacentHTML('beforebegin','<div id=regions></div><label>시작 리그</label><select id=sdiv onchange="teamList()"></select><label>시작 방식</label><select id=mode onchange="teamList()"><option value=create>내 구단 창단</option><option value=take>기존 구단 인수</option></select><p id=pickbox hidden>맡을 팀<select id=pick></select></p><label>희망 유소년 이름 · 선택</label><input id=newWish maxlength=18 placeholder="입단 후보마다 4% · 무료 체험"><br>');$('country').onchange=setupChoices;setupChoices()}
 const startDiv=()=>+($('sdiv')?.value??3)
-function intro0(){A.innerHTML=head+`<div class=grid><section class=hero><small>NEW CAREER</small><h1>작은 구단에서<br><b>정상까지.</b></h1><p class=muted>8개 리그 체계에서 시작하는 구단주 인생</p><div id=gallery aria-live=polite></div><small>2025/26 · MLS 2025 · 실명 명단과 가상 보충 선수</small><div class=atlas><small>WORLD INDEX　 /　이적 이력 · 2025/26</small><h3>구단과 선수 찾기</h3><p>선수의 이적 경로와 능력치를 확인하고 원하는 구단으로 시작하세요.</p><button onclick="browseAtlas()">전체 ${atlas.length}개 구단 검색　↗</button></div></section><section><h2>커리어 설정</h2><label>구단주 이름</label><input id=owner maxlength=16 placeholder="예) Morgan Vale" autocomplete=off><label>구단 이름</label><input id=club maxlength=25 placeholder="예) Harbor United"><label for=country>국가 및 시작 리그</label><select id=country onchange="preview()">${countries.map((x,i)=>'<option value='+i+'>'+x+' · '+titles[i][0]+'</option>').join('')}</select><div id=preview></div><label>유니폼 색상</label><input type=color id=color value="#396bea" style="height:48px;padding:5px">${btn('첫 시즌 시작 →','start()','go')}${s?btn('기존 커리어 계속','render()','go'):''}</section></div>`;preview()}
+function intro0(){A.innerHTML=head+`<div class=grid><section class=hero><small>NEW CAREER</small><h1>작은 구단에서<br><b>정상까지.</b></h1><p class=muted>8개 리그 체계에서 시작하는 구단주 인생</p><div id=gallery aria-live=polite></div><small>2026/27 · MLS 2026 · 12월 명단 기준 · 하부리그 일부 가상</small><div class=atlas><small>WORLD INDEX　 /　선수 명단 · 2026.12</small><h3>구단과 선수 찾기</h3><p>선수의 이적 경로와 능력치를 확인하고 원하는 구단으로 시작하세요.</p><button onclick="browseAtlas()">전체 ${atlas.length}개 구단 검색　↗</button></div></section><section><h2>커리어 설정</h2><label>구단주 이름</label><input id=owner maxlength=16 placeholder="예) Morgan Vale" autocomplete=off><label>구단 이름</label><input id=club maxlength=25 placeholder="예) Harbor United"><label for=country>국가 및 시작 리그</label><select id=country onchange="preview()">${countries.map((x,i)=>'<option value='+i+'>'+x+' · '+titles[i][0]+'</option>').join('')}</select><div id=preview></div><label>유니폼 색상</label><input type=color id=color value="#396bea" style="height:48px;padding:5px">${btn('첫 시즌 시작 →','start()','go')}${s?btn('기존 커리어 계속','render()','go'):''}</section></div>`;preview()}
 function player(q,i){let youth=i>=23,a=youth?16+rand(3):19+rand(15),r=q+rand(11)-5-(youth?8:0);let person={n:pick('Leo Alex Noah Paul Felix Carlo Ivan Nico Theo Luca Ben Max Kai Adam Oscar Luis Marco Hugo Tom Jonas Aaron Bruno Dario Emil Fabio Georg Henry Ismael Jan Karim Lars Mateo Nils Pablo Rafael Simon Tiago Viktor Yann Andrea David Elias Filip Gian Iker Julian Kevin Milan Omar Pietro Ruben Sergio'.split(' '))+' '+pick('Smith King Young Gray Berg Koch Costa Meyer Wolf Braun Rossi Ferrari Sala Rose Park Lee Silva Hall Shaw White Hart Keller Reed Adler Baker Bianchi Carter Dias Evans Fischer Fontana Greco Hansen Jensen Lange Lopez Marino Moreau Novak Orsini Pereira Ricci Richter Romano Santos Schmidt Torres Vidal Vogel Walsh Weber Wright Zimmer Becker Conti Duarte Ellis Ferreira Haas Kovac'.split(' ')),p:youth?pick(['DF','MF','FW']):i<3?'GK':i<11?'DF':i<18?'MF':'FW',a,r,pot:Math.min(97,r+(youth?17+rand(24):Math.max(0,28-a)*2)),y:youth,f:100,m:80,g:0,x:0,k:2+rand(2)};person.pot=Math.min(99,Math.max(person.pot,r+Math.max(0,peak(person)-a)*2));if(youth&&s.wish&&rand(100)<4&&!s.p.some(x=>x.n===s.wish)){person.n=s.wish;delete person.kind}growthRoom(person);person.growth23=true;return person}
 function start(){let c=+$('country').value,own=$('mode').value==='take'?$('pick').value:'',n=own||safe($('club').value);if(!n||!own&&data[c].some(x=>x.toLowerCase().split('|').includes(n.toLowerCase())))return alert('중복되지 않는 구단 이름을 입력해 줘.');if(s&&!s.fired&&!start.ok){start.ok=true;return alert('진행 중인 커리어가 교체됩니다. 시작 버튼을 한 번 더 눌러 주세요.')}start.ok=false;auto=false
-officeTab=0;s={wish:safe($('newWish').value),rep:20,c,n,o:safe($('owner').value)||'Morgan Vale',color:$('color').value,db:[],l:[],year:2025,b:[3000,1500,800,500][startDiv()],t:70,h:[],train:1,academy:1,coach:0,archive:[]};s.l=chosenGroups(c).map((x,d)=>x?x.split('|').map((n,i)=>team(n,83-10*d-Math.floor(i/4))):[]);s.id=own?s.l[startDiv()].find(i=>T(i).n===own):s.l[startDiv()].at(-1);s.own=own;const q0=[80,70,60,51][startDiv()];Object.assign(me(),{n,q:q0});s.p=[];for(let j=0;j<26;j++){let p;do{p=player(q0,j)}while(s.p.some(a=>a.n===p.n));s.p.push(p)};if(own&&REAL[own])s.p=makeSquad(own);s.sponsor=own?Math.max(0,payroll(s.p)-[0,700,300,100][div()]):0;season();render();modal('<h2>'+s.o+' 구단주님, 환영합니다.</h2><p>첫 목표는 '+goal()+'위 이내입니다. 홈에서 결재하고 전술을 고른 뒤 경기를 진행하세요.</p><p>선수단에서 유망주를 선발로 지정할 수 있어요. 경영 탭에서 후원사를 정하고 감독을 선임하세요. 신뢰도 0 또는 적자 시 해임됩니다.</p>'+btn('취임 수락','closePop()','go'))}
+officeTab=0;s={wish:safe($('newWish').value),rep:20,c,n,o:safe($('owner').value)||'Morgan Vale',color:$('color').value,db:[],l:[],year:2026,baseYear:2026,schema:26,b:[3000,1500,800,500][startDiv()],t:70,h:[],train:1,academy:1,coach:0,archive:[]};s.l=chosenGroups(c).map((x,d)=>x?x.split('|').map((n,i)=>team(n,83-10*d-Math.floor(i/4))):[]);s.id=own?s.l[startDiv()].find(i=>T(i).n===own):s.l[startDiv()].at(-1);s.own=own;const q0=[80,70,60,51][startDiv()];Object.assign(me(),{n,q:q0});s.p=[];for(let j=0;j<26;j++){let p;do{p=player(q0,j)}while(s.p.some(a=>a.n===p.n));s.p.push(p)};if(own&&REAL[own])s.p=makeSquad(own);s.sponsor=own?Math.max(0,payroll(s.p)-[0,700,300,100][div()]):0;season();render();modal('<h2>'+s.o+' 구단주님, 환영합니다.</h2><p>첫 목표는 '+goal()+'위 이내입니다. 홈에서 결재하고 전술을 고른 뒤 경기를 진행하세요.</p><p>선수단에서 유망주를 선발로 지정할 수 있어요. 경영 탭에서 후원사를 정하고 감독을 선임하세요. 신뢰도 0 또는 적자 시 해임됩니다.</p>'+btn('취임 수락','closePop()','go'))}
 function team(n,q){return s.db.push({n,q})-1}
 const T=i=>s.db[i],me=()=>T(s.id),div=()=>s.l.findIndex(a=>a.includes(s.id)),goal=()=>Math.max(1,s.l[div()].length-4-(s.inv?6:0)),rank=d=>s.l[d].slice().sort((a,b)=>T(b).pt-T(a).pt||T(b).gd-T(a).gd||T(b).gf-T(a).gf),pos=()=>rank(div()).indexOf(s.id)+1
 const LOAN_MAX=3
@@ -84,9 +84,9 @@ if(g&&e.j<3){if(!e.j)k.pts=Object.fromEntries(a.map(x=>[x,0]));let b=[];for(let 
 a=shuffle(a);let n=k.name==='FA Cup'&&e.j<2?a.length/2:k.name==='EFL Cup'&&e.j<2?a.length/2:a.length-2**Math.floor(Math.log2(a.length-1));k.bye=a.slice(n*2);return range(n).map(i=>a.slice(i*2,i*2+2))}
 function advance(){while(s.w<s.cal.length){let e=s.cal[s.w];e.games=prepare(e);s.match=e.games.find(a=>a.includes(s.id));if(s.match)return;resolveRound(e)}if(!s.end&&pos()===1)(s.trophies??=[]).unshift([s.year,s.c===6?honors[6][0]:titles[s.c][div()]]);s.end=true;s.match=null;onSeasonEnd()}
 const label=e=>e.i==null?titles[s.c][div()]+' · '+(e.r+1)+'R':s.cups[e.i].name+' · '+(e.group===36?'리그 페이즈 '+(e.j+1)+'차전':e.leg?['플레이오프','16강','8강','준결승'][Math.floor((e.j-8)/2)]+' '+e.leg+'차전':e.group?'조별 '+(e.j+1)+'차전':e.games.length===1?'결승':e.games.length===2?'준결승':(e.j+1)+'라운드')
-function goals(x){let v=Math.exp(-Math.max(.21,Math.min(4,x))),a=Math.random(),n=0;while(a>v){a*=Math.random();n++}return n}
+
 function resolveRound(e){let k=s.cups[e.i],out=[],lines=[],before=lineup(),result,bank=s.b,trust=s.t,prior=pos(),gp=k?.pts?.[s.id]||0
-for(let [a,b] of e.games){let own=a===s.id||b===s.id,{x,y,rates,logs,teams,notes}=game(a,b,own),diff2=x-y+(e.leg===2?k.first[a]:0),win=!diff2?pick([a,b]):diff2>0?a:b,pk=!diff2&&k&&e.leg!==1&&(!e.group||e.group===4),line=T(a).n+'　'+x+' : '+y+'　'+T(b).n+(e.leg===2?' · 합산 승자 '+T(win).n:'')+(pk?' · PK '+T(win).n+' 승':'')
+for(let [a,b] of e.games){let own=a===s.id||b===s.id,{x,y,rates,logs,teams,notes,actions}=game(a,b,own),diff2=x-y+(e.leg===2?k.first[a]:0),win=!diff2?pick([a,b]):diff2>0?a:b,pk=!diff2&&k&&e.leg!==1&&(!e.group||e.group===4),line=T(a).n+'　'+x+' : '+y+'　'+T(b).n+(e.leg===2?' · 합산 승자 '+T(win).n:'')+(pk?' · PK '+T(win).n+' 승':'')
 
 s.games.push([T(a).n,T(b).n,x,y,k?k.name:'리그 '+(e.r+1)+'R',pk?T(win).n:''])
 lines.push({a,b,line});if(!k){for(let [i,g,h] of [[a,x,y],[b,y,x]]){let t=T(i);t.gp++;t.gf+=g;t.gd+=g-h;t.pt+=g>h?3:g===h?1:0}}
@@ -97,7 +97,7 @@ if(own){let diff=a===s.id?x-y:y-x,res=e.leg===2?Math.sign(diff):diff===0&&!pk?0:
 let streak=res<0&&s.reports[0]?.res<0
  let brand=res>0?1:res<0?(streak?-2:-1):0,gate=brand*3+Math.floor(((s.rep??20)-20)/12)
  s.rep=cap((s.rep??20)+brand);s.fame=cap((s.fame??10)+brand);bonus+=gate
- s.t=cap(s.t+(res===1?3:res===0?0:-4));s.b+=bonus;let operations=runClub(a===s.id,res);depthCover();result={operations,notes,brand,gate,analysis:true,go:[x,y],delegated:auto,teams,shape:form(),xg:(a===s.id?rates:rates.slice().reverse()).map(v=>v.toFixed(2)).join(' : '),title:(auto?'위임 · ':'')+label(e)+' · '+plans[s.plan]+' / '+styles[s.tac],line,logs:logs.sort((a,b)=>a[0]-b[0]),bonus,res};s.reports.unshift(result);s.reports.length=Math.min(60,s.reports.length);s.plan=0;s.swaps={};s.msg.unshift(line);s.msg=s.msg.slice(0,8);s.r++;s.tac=0}}
+ s.t=cap(s.t+(res===1?3:res===0?0:-4));s.b+=bonus;let operations=runClub(a===s.id,res);depthCover();result={actions,operations,notes,brand,gate,analysis:true,go:[x,y],delegated:auto,teams,shape:form(),xg:(a===s.id?rates:rates.slice().reverse()).map(v=>v.toFixed(2)).join(' : '),title:(auto?'위임 · ':'')+label(e)+' · '+plans[s.plan]+' / '+styles[s.tac],line,logs:logs.sort((a,b)=>a[0]-b[0]),bonus,res};s.reports.unshift(result);s.reports.length=Math.min(60,s.reports.length);s.plan=0;s.swaps={};s.msg.unshift(line);s.msg=s.msg.slice(0,8);s.r++;s.tac=0}}
 if(k){k.h.unshift({title:label(e),lines});if(e.leg===1){}else if(k.eu&&e.group){if(e.j===7){let a=euroOrder(k);k.direct=a.slice(0,8);k.ids=a.slice(8,24);k.seeds[10]=k.direct}}
 else if(e.group){if(e.j===2){let order=(a,b)=>k.pts[b]-k.pts[a],best=[],second=[];for(let i=0;i<k.ids.length;i+=e.group){let a=k.ids.slice(i,i+e.group).sort(order);best.push(a[0]);second.push(a[1])}k.ids=e.group===4?best.concat(second):best.length===1?best:best.concat(second.sort(order)[0])}}
 else{k.ids=out.concat(k.bye);if(k.ids.length===1)k.runner=e.games[0].find(x=>x!==k.ids[0])}
@@ -113,7 +113,56 @@ if(result){
  Object.assign(result,{effect,cash:s.b-bank,trust:s.t-trust})
  }
  s.w++;return result}
-function play(){if(s.events.length)return eventPop();let r=progressMatch();render();let i=0;modal('<small>MATCH LIVE</small><h3 id=liveScore>0 : 0</h3><h2 id=time>킥오프</h2><div id=feed></div>'+btn('결과 보기','finish()'));window.finish=()=>{clearInterval(anim);D.scrollTop=0;modal(recap(r))};anim=setInterval(()=>{i+=3;$('time').textContent=i+'′';let goalsNow=r.logs.filter(g=>g[0]<=i&&!g[3]);$('liveScore').textContent=s.n+' '+goalsNow.filter(g=>g[2]).length+' : '+goalsNow.filter(g=>!g[2]).length+' '+r.teams.find(q=>q.n!==s.n).n;$('feed').innerHTML=feed(r.logs.filter(a=>a[0]<=i));$('feed').scrollTop=$('feed').scrollHeight;if(i>=90)finish()},105)}
+function ratingInfo(i,j){
+ const ps=lastSheet.teams[i].stats,p=ps[j],swap=p.link!=null?ps[p.link]:lastSheet.actions?null:p.sub?ps.find(v=>!v.sub&&v.min===p.sub):ps.find(v=>v.sub&&v.sub===p.min)
+ $('rateInfo').innerHTML='<b>'+p.n+' · '+p.r.toFixed(1)+'</b><br>'+p.p+' · '+p.min+'분 · '+p.g+'골 · '+p.a+'도움'+(swap?'<small>'+(p.sub||p.min)+'′ '+(p.sub?swap.n+' → '+p.n:p.n+' → '+swap.n)+'</small>':'')+(p.shots!=null?'<small>슈팅 '+p.shots+' · 유효 '+p.on+' · 선방 '+p.saves+' · 출전 중 '+p.ga+'실점</small>':'')+(p.why?'<small>'+p.why+'</small>':'')
+}
+function events26(r){
+ let out=r.logs.slice()
+ for(let [m,j,k,f,a,d,g,x] of r.actions||[]){
+  if(k===3)continue
+  let us=r.teams[j],opp=r.teams[1-j],p=us.stats[f]
+  let txt=k===2?opp.stats[g].n+' 선방':k===1?opp.stats[d].n+' 차단':'골문 밖'
+  out.push([m,us.n+' · '+p.n+' 슈팅 → '+txt+' · xG '+x.toFixed(2),us.n===s.n,true,null,1])
+ }
+ return out.sort((a,b)=>a[0]-b[0]||Number(!!b[5])-Number(!!a[5]))
+}
+function feed(logs){return logs.map(([m,l,ours,sub,,shot])=>shot?'<div class="line shot26">'+m+'′　'+l+'</div>':sub?'<div class="line switch">'+m+'′ ⇄ '+l+'</div>':'<div class="'+(ours?'blue':'red')+' line">'+m+'′ '+(ours?'득점':'실점')+' · '+l+'</div>').join('')}
+function review26(r){
+ if(!r.actions)return ''
+ let ours=r.teams.findIndex(t=>t.n===s.n),order=[ours,1-ours],a=order.map(j=>r.actions.filter(e=>e[1]===j))
+ const sum=l=>l.reduce((n,x)=>n+x[7],0)
+ function metric(t,fn){
+  let [x,y]=a.map(fn)
+  return '<div class="met26"><b>'+x+'</b><small>'+t+'</small><b>'+y+'</b></div>'
+ }
+ const bars=Array.from({length:18},(_,i)=>a.map((v,j)=>{
+  const l=v.filter(x=>Math.floor((x[0]-1)/5)===i),h=sum(l)
+  return '<span title="'+(5*i+1)+'–'+(i*5+5)+'분 · '+h.toFixed(2)+' xG" style="height:'+Math.min(98,h*176)+'%">'+(l.some(e=>e[2]===3)?'●':'')+'</span>'
+ }))
+ let ht=a.map(l=>l.filter(e=>e[0]<=45&&e[2]===3).length)
+ let top=r.actions.filter(e=>e[2]!==3).sort((a,b)=>b[7]-a[7])[0]
+ let desc=''
+ if(top){
+  let [m,j,k,f,,d,g,x]=top,them=r.teams[1-j].stats
+  desc='<p><b>'+m+'′</b>　'+r.teams[j].stats[f].n+'의 슈팅(xG '+x.toFixed(2)+')'+(k===2?'을 '+them[g].n+' 선수가 막아냈습니다.':k===1?'을 '+them[d].n+' 선수가 몸으로 막았습니다.':'이 골문을 벗어났습니다.')+'</p>'
+ }
+ return '<section class="review26"><small>FULL TIME　 /　전반 '+ht.join(' – ')+'　·　● 득점</small><div class="met26"><b>'+s.n+'</b><strong>'+r.go[ours]+' – '+r.go[1-ours]+'</strong><b>'+r.teams[1-ours].n+'</b></div>'+metric('슈팅',l=>l.length)+metric('유효 슈팅',l=>l.filter(x=>x[2]>=2).length)+metric('기대 득점',l=>sum(l).toFixed(2))+metric('큰 기회',l=>l.filter(x=>x[7]>=.18).length)+'<div class="waves26">'+[0,1].map(j=>'<div>'+bars.map(b=>b[j]).join('')+'</div>').join('')+'</div><div class=row><small>0′</small><small>5분별 슈팅 xG</small><small>90′</small></div>'+desc+'</section>'
+}
+function play(){
+ if(s.events.length)return eventPop()
+ let r=progressMatch(),i=0,ev=events26(r);render()
+ modal('<small>MATCH LIVE</small><h3 id=liveScore>0 : 0</h3><h2 id=time>킥오프</h2><div id=feed></div>'+btn('결과 보기','finish()'))
+ window.finish=()=>{clearInterval(anim);modal(recap(r))}
+ anim=setInterval(()=>{
+  i+=3;$('time').textContent=i===45?'45′ · 전반 종료':i+'′'
+  let shots=ev.filter(g=>g[0]<=i&&!g[3])
+  $('liveScore').textContent=s.n+' '+shots.filter(g=>g[2]).length+' : '+shots.filter(g=>!g[2]).length+' '+r.teams.find(q=>q.n!==s.n).n
+  $('feed').innerHTML=feed(ev.filter(g=>g[0]<=i));$('feed').scrollTop=$('feed').scrollHeight
+  if(i>=90)finish()
+ },220)
+}
+
 function next0(){let [a,b,c,d]=[0,1,2,3].map(rank),k=s.cups;s.prev={main:k[0].champ,runner:k[0].runner,reg:k[1]?.champ,qual:c.filter(i=>!T(i).n.endsWith(' II')).slice(0,4),c:c[0],d:d[0]};s.archive.unshift({year:s.year,l:[a,b,c,d],games:s.games});let old=div();me().q=Math.round(power(s.id));s.h.unshift(s.year+' · '+titles[s.c][old]+' '+pos()+'위');s.t=cap(s.t+(pos()<=goal()?14:-24));if(!s.t){s.fired=true;return render()}
 s.l=[a,b,c,d];promotion[s.c].forEach((n,i)=>{let x=s.l[i],y=s.l[i+1],up=[b,c,d][i].slice(0,n),down=[a,b,c][i].slice(-n);s.l[i]=x.filter(z=>!down.includes(z)).concat(up);s.l[i+1]=y.filter(z=>!up.includes(z)).concat(down)})
 s.b+=250+Math.max(0,old-div())*500;s.year++;s.p=s.p.filter(p=>{birthday(p);p.k--;p.f=100;p.m=80;if(p.a>=20&&p.y){p.y=false;delete p.pay};return !p.life?.retiring&&p.k>0});let extra=s.p.filter(p=>p.a<=21&&!p.pin&&!p.ref&&!p.captain&&!p.returned).sort((a,b)=>b.r-a.r).slice(4);s.p=s.p.filter(p=>!extra.includes(p));s.p.forEach(p=>delete p.returned);for(let i=0;i<23;i++){let p=player(me().q,i);p.a=23+rand(9);if(s.p.filter(x=>x.p===p.p&&!x.y).length<({GK:3,DF:8,MF:7,FW:5})[p.p])s.p.push(p)}s.p.push(player(81-div()*10+s.academy,23));season();render()}
@@ -125,14 +174,14 @@ function tr(a,c='',f=''){return '<tr class="'+c+'" '+(f?'onclick="'+f+'"':'')+'>
 function standings(d,short=false){return table('구단 경기 득실 승점',rank(d).map((i,j)=>{let t=T(i);return short&&j>2&&Math.abs(j+1-pos())>1?'':tr([(j+1)+' '+logo(i,23)+' '+t.n,t.gp,t.gd,t.pt],i===s.id?'me':'','info('+i+')')}))}
 function home0(){if(s.fired)return '<section><h1>대표이사 해임</h1>재정 또는 신뢰도 악화로 임기가 끝났습니다.'+btn('새 커리어','intro()','go')+'</section>'
 let e=s.cal[s.w],p=s.match?.find(i=>i!==s.id),weak=p!=null&&power(p)>power(s.id)+3
-return '<div class=grid><div><section class=hero>'+(s.end?'<h2>시즌 종료 · '+pos()+'위</h2>'+btn('개인상 · 시즌 정산','go(3)')+'<p>목표 '+goal()+'위 이내 · 신뢰 '+(pos()<=goal()?'+14':'−24')+'</p>'+btn('계약 정리 후 다음 시즌 →','contracts()','go'):'<div class=row><b>'+label(e)+'</b><small>HOME　 /　 AWAY</small></div><div class=teams>'+badge(s.match[0])+'<small>VS</small>'+badge(s.match[1])+'</div><div class=row>'+btn('감독 회의 · '+plans[s.plan],'coach()')+btn('상대 선수단','info('+p+')')+'</div><p><small>감독 보고 · '+(weak?'상대 전력이 강합니다. 수비로 실점을 줄여 봅시다.':'대등하거나 유리합니다. 균형 전술을 추천합니다.')+'</small></p>'+tactics()+forecast()+btn(s.events.length?'결재 1건 검토 →':'경기 시작 ▶','play()','go')+btn('감독에게 6경기 위임 →','askSkip()','delegate')+btn('감독에게 시즌 전체 위임 →','askSeason()','delegate'))+'</section><section><h3>최근 경기</h3>'+recent()+'</section></div><div><section><small>'+titles[s.c][div()]+'　 /　 목표 '+goal()+'위</small><h2>현재 '+pos()+'위</h2>'+standings(div(),true)+'</section><section><h3>대회 현황</h3>'+s.cups.map((k,i)=>'<div class="line row">'+btn(k.name,'ci='+i+';go(4)')+'<small>'+statusCup(k)+'</small></div>').join('')+'</section></div></div>'}
+return '<div class=grid><div><section class=hero>'+(s.end?'<h2>시즌 종료 · '+pos()+'위</h2>'+btn('개인상 · 시즌 정산','go(3)')+'<p>목표 '+goal()+'위 이내 · 신뢰 '+(pos()<=goal()?'+14':'−24')+'</p>'+btn('계약 정리 후 다음 시즌 →','contracts()','go'):'<div class=row><b>'+label(e)+'</b><small>HOME　 /　 AWAY</small></div><div class=teams>'+badge(s.match[0])+'<small>VS</small>'+badge(s.match[1])+'</div><div class=row>'+btn('감독 회의 · '+plans[s.plan],'coach()')+btn('상대 선수단','info('+p+')')+'</div><p><small>감독 보고 · '+(weak?'상대 전력이 강합니다. 수비로 실점을 줄여 봅시다.':'대등하거나 유리합니다. 균형 전술을 추천합니다.')+'</small></p>'+tactics()+forecast()+btn(s.events.length?'결재 1건 검토 →':'경기 시작 ▶','play()','go')+delegationUI())+'</section><section><h3>최근 경기</h3>'+recent()+'</section></div><div><section><small>'+titles[s.c][div()]+'　 /　 목표 '+goal()+'위</small><h2>현재 '+pos()+'위</h2>'+standings(div(),true)+'</section><section><h3>대회 현황</h3>'+s.cups.map((k,i)=>'<div class="line row">'+btn(k.name,'ci='+i+';go(4)')+'<small>'+statusCup(k)+'</small></div>').join('')+'</section></div></div>'}
 function statusCup(k){return k.champ!=null?'🏆 '+T(k.champ).n:k.mls&&!k.h.length?'정규 시즌 후 결정':k.ids.includes(s.id)||k.direct?.includes(s.id)&&k.h.length<=10?'참가 중':k.h.some(h=>h.lines.some(l=>l.a===s.id||l.b===s.id))?'탈락':k.seeds.flat().includes(s.id)?'시드':'미참가'}
 function pin(i){let p=s.p[i];if(p.life?.hurt&&!p.pin)return alert('부상 회복 후 기용할 수 있습니다.');s.swaps={};if(p.y)delete p.pay;p.y=false;p.pin=!p.pin;closePop();render()}
 function price(p){return value(p)}
 function clubPage0(){return '<section>'+btn('우리 팀 시즌 기록','info(s.id,2)')+'<h2>'+s.o+' 구단주</h2><p>유소년 시설 Lv.'+s.academy+' · 선수 성장 확률에 반영</p>'+(s.academy<3?btn('시설 증축 −€350k','if(s.b>=350){s.b-=350;s.academy++;render()}else alert(\'잔액 부족\')'):'')+hall()+'<h3>구단 연혁</h3>'+s.h.join('<br>')+'<p class=muted>가상 시즌 · 금액 단위 천 유로. 신뢰도 0 또는 적자 시 해임. 최하위 리그 아래로는 강등되지 않습니다. 은퇴 및 계약 만료 시 부족한 인원을 자동 보충합니다.</p>'+btn('새 게임 설정','intro()')+'</section>'}
 function league(){let k=s.cups[ci];return '<div class=grid><section><h2>리그 순위</h2><small>팀 이름이나 문장을 눌러 선수단과 역사를 확인하세요.</small><select onchange="view=+this.value;render()">'+titles[s.c].map((x,i)=>'<option value='+i+(view===i?' selected':'')+'>'+x+'</option>').join('')+'</select><p>'+(s.c===6?'승강 없음 · 단일 리그':('승격 (2·3·4부) '+promotion[s.c].join(' / ')+(s.c<6?' · 차기 UCL 상위 '+(s.c===5?2:s.c===4?3:4)+'팀 / 다음 2팀 UEL':'')))+'</p>'+standings(view)+'</section><section><h2>컵 · 국제 대회</h2><select onchange="ci=+this.value;render()">'+s.cups.map((x,i)=>'<option value='+i+(ci===i?' selected':'')+'>'+x.name+'</option>').join('')+'</select><b>'+statusCup(k)+'</b><p>'+k.rule+'</p>'+euroTable(k)+k.h.map((h,i)=>'<details '+(!i?'open':'')+'><summary>'+h.title+'</summary>'+h.lines.map(l=>'<div class="line '+([l.a,l.b].includes(s.id)?'me':'')+'">'+l.line+'</div>').join('')+'</details>').join('')+'</section></div>'}
 function go(i){deskCache=null;if(s.fired)i=0;tab=i;render();scrollTo(0,0)}
-function render(){lifeInit();depthCover();ensureCaptain();s.archive??=[];s.reports??=[];s.games??=[];s.plan??=0;s.swaps??={};let saved=Owner.save(s,key);A.innerHTML=head+'<div class=row><h2>'+btn(logo(s.id,32)+' '+s.n,'info(s.id,s.own?1:2)','plain')+'</h2><small>'+s.year+'/'+String(s.year+1).slice(-2)+' · '+countries[s.c]+'　'+saved+'</small><div>잔액 <b>'+money(s.b)+'</b> <button style="padding:5px 10px;font-size:12px" onclick="askInvest()">구단주 투자</button>　신뢰 <b>'+s.t+'%</b></div></div><nav>'+['홈','선수단','이적시장','구단','대회','경영'].map((x,i)=>btn(x,'go('+i+')',tab===i?'active':'')).join('')+'</nav>'+[home,squad,market,clubPage,league,officeView][tab]()}
+function render(){lifeInit();depthCover();ensureCaptain();s.archive??=[];s.reports??=[];s.games??=[];s.plan??=0;s.swaps??={};let saved=Owner.save(s,key);A.innerHTML=head+'<button id="build26" onclick="versionPanel()">업데이트 · v2.6 / '+s.baseYear+' 명단</button><div class=row><h2>'+btn(logo(s.id,32)+' '+s.n,'info(s.id,s.own?1:2)','plain')+'</h2><small>'+s.year+'/'+String(s.year+1).slice(-2)+' · '+countries[s.c]+'　'+saved+'</small><div>잔액 <b>'+money(s.b)+'</b> <button style="padding:5px 10px;font-size:12px" onclick="askInvest()">구단주 투자</button>　신뢰 <b>'+s.t+'%</b></div></div><nav>'+['홈','선수단','이적시장','구단','대회','경영'].map((x,i)=>btn(x,'go('+i+')',tab===i?'active':'')).join('')+'</nav>'+[home,squad,market,clubPage,league,officeView][tab]()}
 const positions=['GK','DF','MF','FW'],plans=['주전 중심','유망주 기용','부분 로테이션'],styles=['균형','공격','수비','역습']
 
 function windowName(){let n=s.sched[div()].length,m=n>>1;return s.end?'':s.r<4?'여름':s.r>=m&&s.r<m+4?'겨울':''}
@@ -236,8 +285,8 @@ function makePool(){
   REAL[n].forEach((row,j)=>{
    if(seen.has(n+'#'+j)||s.claim?.[n+'#'+j])return
    let p=createPro(n,row,j);p.k=3
-   if(p.a+s.year-2025>Math.max(37,p.a))return
-   for(let i=2025;i<s.year;i++)birthday(p)
+   if(p.a+s.year-s.baseYear>Math.max(37,p.a))return
+   for(let i=s.baseYear;i<s.year;i++)birthday(p)
    add(p,n,id,null)
   })
  }
@@ -334,8 +383,7 @@ function next(){deskCache=null;s.p=s.p.filter(p=>{if(p.loan==null)return true;le
  ;(s.out||[]).forEach(({p,to})=>{let r=roster(to),k=r.findIndex(x=>x.outID===p.outID);if(k>=0)p=r.splice(k,1)[0];logMove(p,T(to).n,s.n,0,'복귀');p.y=p.wasYouth;delete p.wasYouth;delete p.outID;p.returned=true;if(p.a<=23)p.r=Math.min(p.pot,p.r+3);p.k=Math.max(2,p.k);s.p.push(p)});s.out=[]
  let d=div(),first=pos()===1,retired=farewell();next0();if(!s.fired){s.fame=cap((s.fame??10)+(div()<d?15:0)+(first?10:0));render();if(retired.length)ceremony(retired)}}
 const avg=p=>p.count?(p.total/p.count).toFixed(1):'–'
-function progressMatch(){deskCache=null;let keep=s.p.filter(p=>p.p==='GK').map(p=>[p,p.x||0]),last=s.reports[0],r=progressMatch1(),m=s.reports[0]
- if(m&&m!==last&&m.go){let lost=m.go[m.teams[0].n===s.n?1:0];keep.forEach(([p,x])=>{if((p.x||0)>x){p.saves=(p.saves||0)+1+rand(6);if(!lost)p.cs=(p.cs||0)+1}})}return r}
+function progressMatch(){deskCache=null;return progressMatch1()}
 function progressMatch1(){return progressMatch0()}
 function home(){return (s.fired?'':lifeSummary())+(s.fired?'':deadline()+(s.scan?.turn===s.r?'<div class=advice>스카우트가 돌아왔습니다. '+btn('유망주 보고서','go(2)')+'</div>':''))+(s.fired?'':'<p>명성 '+(s.rep??20)+' · 인지도 '+(s.fame??10)+' / 100 · '+(windowName()?windowName()+' 이적시장 진행 중':'이적시장 마감')+'</p>')+home0()}
 function createPro(team,row,index){
@@ -359,14 +407,14 @@ function evidence(p){
  let d=historical(p);if(!d)return '<small>가상 선수 · 게임 생성 능력치</small>'
  let [,j,,apps,g,a,m,r,pass,it,dr,xg,xa,save,sv]=d
  let vals=[['슈팅 / 유효',d[17]?.[0]?d[17][0]+' / '+d[17][1]:null],['평점',r?(r/100).toFixed(2):null],['패스 성공/90',pass>=0?pass/10:null],['가로채기/90',it>=0?it/10:null],['돌파 성공/90',dr>=0?dr/10:null],['xG',xg>=0?xg/10:null],['xA',xa>=0?xa/10:null],['선방률 추정',save?save+'%':null]]
- return '<div class=advice><b>'+(data[6][0].split('|').includes(p.ref[0])?'MLS 2025':'2025/26')+' · '+p.ref[0]+'</b><br>'+apps+'경기 · '+(d[16]?'나이 추정 · 골/도움 자료 미수록':g+'골 · '+a+'도움')+(j===0?' · '+sv+'선방':'')+'<small>'+vals.filter(v=>v[1]!=null).map(v=>v.join(' ')).join(' · ')+'</small><small>ESPN 선수단·기록 / FotMob 매칭 지표 · 아래 능력치와 연봉은 게임 추정값</small></div>'
+ return '<div class=advice><b>'+(active26?'2026.12 명단':data[6][0].split('|').includes(p.ref[0])?'MLS 2025':'2025/26')+' · '+p.ref[0]+'</b><br>'+apps+'경기 · '+(d[16]?'나이 추정 · 골/도움 자료 미수록':g+'골 · '+a+'도움')+(j===0?' · '+sv+'선방':'')+'<small>'+vals.filter(v=>v[1]!=null).map(v=>v.join(' ')).join(' · ')+'</small><small>ESPN 명단 · 미수록 기록은 0으로 표시 · 아래 능력치와 연봉은 게임 추정값</small></div>'
 }
 
 function makeSquad(n){let a=REAL[n].map((row,j)=>createPro(n,row,j)).filter(p=>!s.claim?.[refKey(p)]);positions.forEach((t,i)=>{while(a.filter(p=>p.p===t).length<[2,7,6,4][i]){let p=player(69-9*tierFor(n),[0,3,11,18][i]);p.synthetic=true;a.push(p)}});return a}
 function roster(i){let t=i===s.id?null:T(i);if(t&&!t.players&&Object.hasOwn(REAL,t.n))t.players=makeSquad(t.n);return roster0(i)}
 function useLogos(){Object.assign(logos,s?.logos)}
 function addLogos(files){for(let f of files){let name=f.name.replace(/\.[^.]+$/,''),im=new Image();im.onload=()=>{let c=document.createElement('canvas'),k=Math.min(1,128/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);(s.logos??={})[name]=c.toDataURL('image/png');useLogos();render()};im.src=URL.createObjectURL(f)}}
-function clubPage(){return '<section>'+btn('세계 선수 검색','browseAtlas()')+'<h2>구단 역사</h2><div class=row>'+(s.own?btn('실제 구단 역사','info(s.id,1)','active'):'')+btn('내 커리어','info(s.id,2)')+'</div><label for=historic>리그별 구단 기록</label><select id=historic onchange="if(this.value)info(+this.value,1);this.value=\'\'"><option value="">구단 선택</option>'+s.l.map((teams,d)=>'<optgroup label="'+titles[s.c][d]+'">'+teams.filter(i=>i!==s.id||s.own).map(i=>'<option value="'+i+'">'+T(i).n+'</option>').join('')+'</optgroup>').join('')+'</select><small>1993/94~2025/26 수록 시즌 · 시즌을 눌러 승리 경기 확인</small><details><summary>선수 데이터 안내</summary><p>2025/26 ESPN 시즌 명단과 기록, FotMob에서 대조한 경기 지표를 사용합니다. 나이는 2025년 기준이며 일부 추정값이 있습니다. 포지션·경기 기록을 반영한 능력치와 연봉은 게임용 추정값입니다. MLS는 2025년 기준입니다. Opta 공식 평점이 아니며 자료가 부족한 팀은 가상 선수로 보충합니다. 일부 하부리그는 전원 가상입니다.</p><a href="https://www.espn.com/soccer/" target="_blank">ESPN</a> · <a href="https://www.fotmob.com/" target="_blank">FotMob</a></details></section>'+youthPanel()+awardPanel()+'<section><h3>구단 이미지 바꾸기</h3><small>파일 이름을 팀 이름과 같게 해 주세요 (예: Arsenal.png)</small><br><input type=file accept="image/*" multiple onchange="addLogos(this.files)"></section>'+clubPage0()}
+function clubPage(){return '<section>'+btn('세계 선수 검색','browseAtlas()')+'<h2>구단 역사</h2><div class=row>'+(s.own?btn('실제 구단 역사','info(s.id,1)','active'):'')+btn('내 커리어','info(s.id,2)')+'</div><label for=historic>리그별 구단 기록</label><select id=historic onchange="if(this.value)info(+this.value,1);this.value=\'\'"><option value="">구단 선택</option>'+s.l.map((teams,d)=>'<optgroup label="'+titles[s.c][d]+'">'+teams.filter(i=>i!==s.id||s.own).map(i=>'<option value="'+i+'">'+T(i).n+'</option>').join('')+'</optgroup>').join('')+'</select><small>1993/94~2025/26 수록 시즌 · 시즌을 눌러 승리 경기 확인</small><details><summary>선수 데이터 안내</summary><p>'+(active26?'2026년 12월 ESPN 명단과 출전 기록을 반영했습니다. 이전 시즌과 연결한 선수는 과거 추정치도 반영합니다. 명단에 없는 하부리그에는 가상 선수가 포함됩니다.':'이 커리어는 2025/26 기존 명단과 게임 이적을 유지합니다. 새 명단은 업데이트 메뉴에서 새 커리어를 시작하면 적용됩니다.')+' 능력치와 연봉은 게임용 추정치입니다. Opta 공식 평점이 아니며 자료가 부족한 팀은 가상 선수로 보충합니다. 일부 하부리그는 전원 가상입니다.</p><a href="https://www.espn.com/soccer/" target="_blank">ESPN</a> · <a href="https://www.fotmob.com/" target="_blank">FotMob</a></details></section>'+youthPanel()+awardPanel()+'<section><h3>구단 이미지 바꾸기</h3><small>파일 이름을 팀 이름과 같게 해 주세요 (예: Arsenal.png)</small><br><input type=file accept="image/*" multiple onchange="addLogos(this.files)"></section>'+clubPage0()}
 function logo(i,size=48){useLogos();return logo0(i,size)}
 function logo0(i,size=48){
  let n=T(i).n,k=n.replace(/ U21$/,'');if(!Object.hasOwn(logos,k))k=k.replace(/ (II|U23|Futuro)$/,'');let src=i===s.id&&!s.own?'':Object.hasOwn(logos,k)?logos[k]:''
@@ -408,7 +456,7 @@ function playerTimeline(p,archiveOnly=false){
  const key=refKey(p),moves=careers[key]||[],seasons=[],records=[]
  if(p.ref){
   let [n,j]=p.ref,raw=historical(p)
-  seasons.push([2025,n,seasonRating(n,j)])
+  seasons.push([active26?2026:2025,n,seasonRating(n,j)]);if(reg26.has(key))seasons.push([2025,...reg26.get(key)])
   for(let [y,t,d,a,g,b,v,st] of playerYears[key]||[])seasons.push([y,t,adjusted(['',p.p==='GK'?0:raw[1],0,a,g,b,0,0,-1,-1,-1,-1,-1,0,v,st],d-1,t)])
  }
  let event=(time,a,b,type)=>'<div class="trail"><span>'+time+'</span><div><small>'+type+'</small>'+a+' → <b>'+b+'</b></div></div>'
@@ -419,6 +467,7 @@ function playerTimeline(p,archiveOnly=false){
  }
  const inGame=archiveOnly?'':(p.moves||[]).map(([t,a,b,m])=>event(t,a,b,'게임 · '+m)).join('')
  let hist=moves.map(([d,a,b])=>event(d.replaceAll('-','.'),a,b,'등록 변경')).join('')
+ if(active26&&p.ref&&moves.length)hist='<div class=trail><span>2026.12</span><div>'+p.ref[0]+'<small>명단 기준 소속</small></div></div>'+hist
  let ratings=[...(archiveOnly?[]:(p.timeline||[]).slice().reverse()),...seasons.reverse()]
  return '<details '+(archiveOnly?'open':'')+' class="trailBox"><summary>커리어 · '+(moves.length?'등록 이동 '+moves.length+'건':'소속 변동')+'</summary>'+inGame+(hist||records.join('')||'<small>등록 이동 기록이 없습니다.</small>')+(hist?'<small>Transfermarkt 기반 공개 데이터 · 2026년 6월까지 수록된 이력입니다. 임대 복귀와 유소년 승급도 포함되며 일부 날짜는 시즌 기준일입니다.</small>':records.length?'<small>실제 이적일이 확인되지 않아 기록이 있는 시즌만 표시합니다.</small>':'')+'</details>'+(ratings.length?'<details><summary>시즌별 OVR 추정치</summary>'+ratings.map(([y,n,r,type])=>'<div class="line row"><span>'+y+'　'+n+(type?' · 게임':'')+'</span><b>'+r+'</b></div>').join('')+'</details>':'')
 }
@@ -429,10 +478,7 @@ function grades(r){
  return '<div id="sheet">'+pitch(i)+'</div>'
 }
 function side(i){$('sheet').innerHTML=pitch(i)}
-function ratingInfo(i,j){
- let ps=lastSheet.teams[i].stats,p=ps[j],swap=p.sub?ps.find(v=>!v.sub&&v.min===p.sub):ps.find(v=>v.sub&&v.sub===p.min)
- $('rateInfo').innerHTML='<b>'+p.n+' · '+p.r.toFixed(1)+'</b><br>'+p.p+' · '+p.min+'분 · '+p.g+'골 · '+p.a+'도움'+(swap?'<small>'+(p.sub||p.min)+'′ '+(p.sub?swap.n+' → '+p.n:p.n+' → '+swap.n)+'</small>':'')+(p.why&&p.r<6.5?'<small>'+p.why+'</small>':'')
-}
+
 function pitch(i){
  let teams=lastSheet.teams,t=teams[i],mvp=teams.flatMap(t=>t.stats).sort((a,b)=>b.r-a.r||b.g-a.g)[0]
  let lines=['FW','MF','DF','GK'].map(pos=>t.stats.filter(p=>!p.sub&&p.p===pos))
@@ -440,7 +486,7 @@ function pitch(i){
   let name=p.n.replace(/^Ⓒ /,'').trim(),short=name.split(' ').at(-1)
   return '<button title="'+name.replaceAll('"','&quot;')+'" class="footballer '+(p===mvp?'star24':'')+'" onclick="ratingInfo('+i+','+t.stats.indexOf(p)+')"><span class="score24" style="background:'+(p.r>=8?'#82deff':p.r>=7?'#adf57c':p.r>=6?'#ffdb76':'#ff8984')+'">'+p.r.toFixed(1)+'</span><span class=shirtName>'+(p.n.includes('Ⓒ')?'Ⓒ ':'')+(sub?name:short)+'</span><span class=detail24>'+(sub?'↑'+p.sub+'′ ':p.min<90?'↓'+p.min+'′ ':'')+(p.g?'⚽'+p.g+' ':'')+(p.a?'A'+p.a:'')+'</span></button>'
  }
- return '<div class=board24><div class=row><b>출전 평점</b><small>'+lines.slice(0,3).reverse().map(l=>l.length).join('-')+'</small></div><div class=sides>'+teams.map((q,k)=>btn(q.n,'side('+k+')',k===i?'active':'')).join('')+'</div><small>★ 경기 MVP　'+mvp.n+'　'+mvp.r.toFixed(1)+'</small><div class="grass24"><div class=mark24></div>'+lines.map(a=>'<div class=formation24>'+a.map(p=>dot(p)).join('')+'</div>').join('')+'</div><div id=rateInfo>평점을 누르면 출전 시간과 평가가 표시됩니다.</div><small>교체 투입　/　↑ 투입 · ↓ 교체 아웃 · A 도움</small><div class="bench24">'+t.stats.filter(p=>p.sub).map(p=>dot(p,true)).join('')+'</div></div>'
+ return '<div class=board24><div class=row><b>출전 평점</b><small>'+lines.slice(0,3).reverse().map(l=>l.length).join('-')+'</small></div><div class=sides>'+teams.map((q,k)=>btn(q.n,'side('+k+')',k===i?'active':'')).join('')+'</div><small>★ 경기 MVP　'+mvp.n+'　'+mvp.r.toFixed(1)+'</small><div class="grass24"><div class=mark24></div>'+lines.map(a=>'<div class=formation24>'+a.map(p=>dot(p)).join('')+'</div>').join('')+'</div><div id=rateInfo>평점을 누르면 출전 시간, 교체 상대, 평점 근거가 표시됩니다.</div><small>교체 투입　/　↑ 투입 · ↓ 교체 아웃 · A 도움</small><div class="bench24">'+t.stats.filter(p=>p.sub).map(p=>dot(p,true)).join('')+'</div></div>'
 }
 
 function info(i,page=0){
@@ -484,49 +530,118 @@ function matchStyle(id){
  const roll=(id*17+s.w*7+s.year)%10
  return roll<4?0:roll<6?1:roll<8?2:3
 }
-function channel(id,active){
- let t=matchStyle(id),ls=active||(id===s.id?lineup():xi(id)),attack=0,block=0
+// Chance creation depends on unit quality, game state, fatigue and tactical matchups.
+function channel(id,ls){
+ let att=0,def=0,aw=0,dw=0
  for(let p of ls){
- let [f,a,d,v,g]=skills(p),j=positions.indexOf(p.p),condition=(.97+.0005*skills(p)[5])*(.78+.0022*p.f)*(.91+.0012*p.m)*(id===s.id&&p.life?.issue===2 ? .93 : 1)
- attack+=[.02,.30,1,1.65][j]*condition*(f*.48+a*.32+v*.20)
- block+=[2,1.1,.55,.14][j]*condition*(j?d*.7+v*.14+a*.16:g)
+  let [f,a,d,v,g,phy]=skills(p),j=positions.indexOf(p.p),u=[.08,.32,1,1.55][j],w=[2,1.12,.53,.14][j]
+  let form=(p.m-75)*.044-(100-p.f)*.102+(id===s.id&&p.life?.issue===2?-4:0)
+  att+=u*(.4*p.r+.6*[a+7,a*.55+v*.45+4,a*.66+v*.34,f*.7+v*.30][j]+form)
+  def+=w*(.4*p.r+.6*[g,.78*d+.22*phy,d*.52+a*.48+3,d*.24+v*.76+5][j]+form)
+  aw+=u;dw+=w
  }
- return [attack/[8.52,9.17,7.17,7.87][t]-3.2,block/[8.88,8.47,9.84,9.29][t]-1.7]
+ return [att/aw,def/dw]
 }
 function chances(a,b,fields){
- let [u,v]=channel(a,fields?.[0]),[w,z]=channel(b,fields?.[1])
- function rate(base,off,def,t,opp){
- // Rows are our formation, columns the opposing formation.
- let factor=[[1,1.21,.76,.94],[1.13,1.29,1.02,.91],[.82,.79,.64,.84],[.88,1.36,.66,.81]][t][opp]
- return Math.min(5.4,Math.max(.12,base*factor*Math.exp(.035*(off-def))))
- }
- let ta=matchStyle(a),tb=matchStyle(b)
- return [rate(1.46,u,z,ta,tb)*bossFactor(a,true)*bossFactor(b,false),rate(1.21,w,v,tb,ta)*bossFactor(b,true)*bossFactor(a,false)]
-}
-function odds(x,y){
- let a=Math.exp(-x),w=0,d=0
- for(let i=0;i<35;i++){let b=Math.exp(-y);for(let j=0;j<35;j++){if(i>j)w+=a*b;if(i===j)d+=a*b;b*=y/(j+1)}a*=x/(i+1)}
- w=Math.round(w*100);d=Math.round(d*100);return [w,d,100-w-d]
+ const [u,v]=channel(a,fields[0]),[w,z]=channel(b,fields[1])
+ const m=[[1,1.08,.87,.98],[1.095,1.16,1.02,.97],[.82,.95,.76,.83],[.93,1.20,.78,.92]]
+ const calc=(base,i,j,x,y)=>base*m[matchStyle(i)][matchStyle(j)]*Math.exp(1.1*Math.tanh((x-y)*.043))*bossFactor(i,true)*bossFactor(j,false)
+ return [calc(1.46,a,b,u,z),calc(1.19,b,a,w,v)]
 }
 function forecast(){
  if(!s.match||s.end||s.fired)return ''
- let v=chances(...s.match);if(s.match[1]===s.id)v.reverse()
- let [w,d,l]=odds(...v)
  let t=matchStyle(s.match.find(i=>i!==s.id))
- return `<div class=prediction><small>상대 예상 · ${styles[t]} ${form(t)}　/　${['균형은 중원과 수비 간격을 유지합니다.','공격은 밀집 수비 공략에 유리하지만 역습에 취약하고 체력 소모가 큽니다.','수비는 실점 위험과 득점 기회를 함께 줄입니다.','역습은 전진하는 상대의 뒷공간을 노립니다.'][s.tac]}</small><div class=row><b>90분 예상</b><small>기대 득점 ${v[0].toFixed(2)} · 실점 ${v[1].toFixed(2)}</small></div><div class=bar style="background:linear-gradient(90deg,#539bff ${w}%,#8490a3 ${w}% ${w+d}%,#ff707b ${w+d}%)"></div><div class=row><span class=blue>승 ${w}%</span><span>무 ${d}%</span><span class=red>패 ${l}%</span></div><details><summary>계산 기준 보기</summary><small>선발 11명의 능력치를 포지션별로 가중하고 체력과 사기를 반영합니다. 기대 골 = 홈 1.46 또는 원정 1.21 × 전술 계수 × exp[0.035 × (공격력 − 상대 수비력)]. 같은 기대 골로 포아송 분포의 승·무·패 확률과 경기 점수를 계산합니다. 승부차기는 제외합니다.</small></details></div>`
+ return '<div class=prediction><small>상대 예상 · '+styles[t]+' '+form(t)+'</small>'+['중원과 수비의 간격을 유지합니다.','공격 숫자를 늘립니다. 공을 빼앗기면 측면 뒷공간에 주의하세요.','수비 간격을 좁힙니다. 공격수에게 공이 덜 갈 수 있습니다.','상대가 전진하면 빈 공간으로 빠르게 침투합니다.'][s.tac]+'</div>'
 }
+function matchLine(p,start=0){
+ return {p,start,end:90,g:0,a:0,saves:0,shots:0,on:0,key:0,ga:0,xg:0,blocks:0,link:null}
+}
+function simulate26(ids,fields,stats,own,logs){
+ const go=[0,0],expected=[0,0],actions=[],lines=stats.map(a=>new Map(a.map(v=>[v.p,v])))
+ const subs=ids.map((id,j)=>id===s.id?bench():roster(id).filter(p=>!p.y&&!fields[j].includes(p)))
+ let captain=own?skipper(fields[ids.indexOf(s.id)]):null,captains=new Set(own?[captain]:[])
+ const choose=(list,weight)=>{
+  let weights=list.map(weight),r=Math.random()*weights.reduce((a,b)=>a+b,0)
+  for(let i=0;i<list.length;i++)if((r-=weights[i])<=0)return list[i]
+  return list.at(-1)
+ }
+ let last=0
+ for(const end of [54+rand(5),66+rand(5),77+rand(6),90]){
+  let rates=chances(...ids,fields)
+  for(let min=last+1;min<=end;min++){
+   let diff=go[0]-go[1],late=min>65?Math.sign(diff)*.10:0
+   let r0=rates[0]*(1-late),r1=rates[1]*(1+late),roll=Math.random()*90*.113
+   if(roll>=r0+r1)continue
+   let j=roll<r0?0:1,other=1-j,on=fields[j],rivals=fields[other]
+   let shooter=choose(on.filter(p=>p.p!=='GK'),p=>({DF:1,MF:3,FW:6}[p.p])*(skills(p)[0]+8))
+   let assist=rand(5)?choose(on.filter(p=>p!==shooter&&p.p!=='GK'),p=>skills(p)[1]*(p.p==='MF'?2:1)):null
+   let mark=pick(rivals.filter(p=>p.p==='DF')),keeper=rivals.find(p=>p.p==='GK')
+   let hit=lines[j].get(shooter),gk=lines[other].get(keeper),cover=lines[other].get(mark)
+   let route=rand(10),base=route<4?.042:route<8?.112:.255
+   let gap=(skills(shooter)[0]-skills(keeper)[4])*.006+(skills(shooter)[3]-skills(mark)[2])*.004
+   let xg=+Math.min(.6,base*Math.exp(Math.max(-.32,Math.min(.32,gap)))).toFixed(3)
+   let f=Math.random(),goal=f<xg,inside=f<xg+.225,blocked=!inside&&rand(3)===0
+   hit.shots++;hit.xg+=xg;expected[j]+=xg
+   if(assist)lines[j].get(assist).key++
+   if(inside)hit.on++
+   if(blocked)cover.blocks++
+   if(goal){
+    go[j]++;hit.g++
+    if(assist)lines[j].get(assist).a++
+    for(let p of rivals)lines[other].get(p).ga++
+   }else if(inside)gk.saves++
+   if(own){
+    const index=(side,p)=>stats[side].indexOf(lines[side].get(p))
+    const kind=goal?3:inside?2:blocked?1:0
+    actions.push([min,j,kind,index(j,shooter),assist?index(j,assist):-1,index(other,mark),index(other,keeper),xg,route])
+    if(goal){
+     let lane=route<4?'박스 밖에서 중거리 슛':route<8?'박스 안에서 방향을 바꾼 슛':'골문 앞에서 가까운 거리의 슛'
+     let origin=assist?assist.n+(route<4?'의 짧은 패스':route<8?'의 침투 패스':'의 컷백'):'직접 돌파'
+     logs.push([min,T(ids[j]).n+' · ⚽ '+shooter.n+(assist?' ('+assist.n+')':''),ids[j]===s.id,false,origin+' 이후 '+shooter.n+' 선수가 '+mark.n+'의 견제를 벗어나 '+lane+'으로 '+keeper.n+'의 골문을 열었습니다. 장면 xG '+xg.toFixed(2)])
+    }
+   }
+  }
+  if(end<90)for(let j=0;j<2;j++){
+   let diff=go[j]-go[1-j],t=diff<0?1:diff>0?2:0,desired=diff<0?'FW':diff>0?'DF':'MF',best=null,top=-Infinity
+   for(let q of subs[j])for(let p of fields[j]){
+    let row=lines[j].get(p)
+    if(q.p!==p.p||p.p==='GK'||row.start)continue
+    let score=(p.p===desired?12:0)+(q.f-p.f)*.34+merit(q,t)-merit(p,t)+(p.pin?100:0)-(q.pin?100:0)-row.g*5-row.a*3+rand(5)
+    if(score>top){top=score;best=[p,q]}
+   }
+   if(!best)continue
+   const [out,p]=best,prev=lines[j].get(out),next=matchLine(p,end)
+   fields[j][fields[j].indexOf(out)]=p;subs[j].splice(subs[j].indexOf(p),1)
+   prev.end=end;prev.link=stats[j].length;next.link=stats[j].indexOf(prev);stats[j].push(next);lines[j].set(p,next)
+   if(own)logs.push([end,T(ids[j]).n+' · '+out.n+' → '+p.n+' · '+(diff<0?'동점 추격':diff>0?'리드 유지':'체력 보강'),ids[j]===s.id,true])
+   if(ids[j]===s.id&&(out===captain||p.captain)){
+    captain=skipper(fields[j]);captains.add(captain);logs.push([end,'Ⓒ '+captain.n+' 주장 완장 인계',true,true])
+   }
+  }
+  last=end
+ }
+ return {go,expected,actions,captains,lines}
+}
+function grade26(v,min){
+ const p=v.p,def=p.p==='DF'||p.p==='GK',keeper=p.p==='GK'
+ let factors=[['골',v.g*1.05],['도움',v.a*.57],['기회 창출',Math.min(.4,(v.key-v.a)*.10)],['선방',Math.min(2.4,v.saves*.22)],['슈팅 차단',v.blocks*.17],['무실점',def&&!v.ga&&min>=60?.46:0],['출전 중 실점',-v.ga*(keeper?.38:def?.28:.065)],['놓친 기회',-Math.max(0,v.xg-v.g)*.72],['체력',Math.min(0,p.f-80)*.007*min/90]]
+ let r=+Math.max(3,Math.min(10,6.45+factors.reduce((a,x)=>a+x[1],0))).toFixed(1)
+ let why='기본 6.45'+factors.filter(x=>Math.abs(x[1])>=.005).map(([k,n])=>' · '+k+' '+(n>0?'+':'')+n.toFixed(2)).join('')
+ return {r,why}
+}
+
 function tactics(){
  return '<nav class=choices>'+styles.map((t,j)=>btn(t+'<br>'+form(j),'s.swaps={};s.tac='+j+';render()',s.tac===j?'active':'')).join('')+'</nav>'
 }
 function bench(){
- let spare=s.p.filter(p=>!p.life?.hurt&&!lineup().includes(p)&&!p.y).sort((a,b)=>merit(b,s.tac)-merit(a,s.tac)),first=positions.map(x=>spare.find(p=>p.p===x)).filter(Boolean)
+ let starters=lineup(),spare=s.p.filter(p=>!p.life?.hurt&&!starters.includes(p)&&!p.y).sort((a,b)=>merit(b,s.tac)-merit(a,s.tac)),first=positions.map(x=>spare.find(p=>p.p===x)).filter(Boolean)
  return [...new Set([...first,...spare])].slice(0,7)
 }
 function squad(){
  let l=lineup(),b=bench()
  let chip=p=>btn('<span class=ovr>'+p.r+'</span><span class=pos>#'+p.life.num+' '+p.p+' · '+p.a+'세</span><b>'+(p.captain?'Ⓒ ':l.includes(p)&&skipper(l)===p?'대행 ':'')+p.n+'</b><span>평점 '+avg(p)+'</span><span>'+(p.p==='GK'?'선방 '+(p.saves||0)+' · CS '+(p.cs||0):'골 '+(p.g||0)+' · 도움 '+(p.assists||0))+'</span><span class=bar title="체력 '+p.f+'"><span style="width:'+p.f+'%;background:'+(p.f<68?'#ff8188':'#b6ed69')+'"></span></span>','profile('+s.p.indexOf(p)+')','chip '+p.p)
  let group=(title,a)=>'<h3>'+title+' · '+a.length+'</h3>'+table('선수 위치 나이 OVR 연봉 몸값 유형 체력 사기 출전 골 도움 선방 클린시트 평점 계약',a.map(p=>tr([(p.captain?'Ⓒ ':'')+(p.y?'🌱 ':'')+(p.pin?'★ ':'')+'#'+p.life.num+' '+p.n,p.p,p.a,p.r,money(wage(p)),money(value(p)),kinds[kind(p)][0],p.f,p.m,p.x,p.g,p.assists||0,p.p==='GK'?p.saves||0:'–',p.p==='GK'?p.cs||0:'–',p.count?(p.total/p.count).toFixed(1):'–',p.k+'년'],'','profile('+s.p.indexOf(p)+')')))
- return relationsPanel()+captainPanel(l)+trainingPanel()+'<section><div class=row><h2>'+plans[s.plan]+' · '+form()+'</h2>'+(!s.end?btn('감독 회의','coach()'):'')+'</div>'+tactics()+forecast()+'<div class=field>'+positions.slice().reverse().map(x=>'<div>'+l.filter(p=>p.p===x).map(chip).join('')+'</div>').join('')+'</div><h3>교체 명단 · '+b.length+'명</h3><div class=bench>'+b.map(chip).join('')+'</div><small>선수 이름을 눌러 특징 확인 · 56·69·80분에 경기 상황에 따라 자동 교체합니다.</small></section><section>'+finances(s.p)+'<small>연봉은 리그 경기마다 분할 지급 · k는 천 유로</small>'+group('선발',l)+group('교체',b)+group('대기 및 유소년',s.p.filter(p=>!l.includes(p)&&!b.includes(p)))+'</section>'
+ return relationsPanel()+captainPanel(l)+trainingPanel()+'<section><div class=row><h2>'+plans[s.plan]+' · '+form()+'</h2>'+(!s.end?btn('감독 회의','coach()'):'')+'</div>'+tactics()+forecast()+'<div class=field>'+positions.slice().reverse().map(x=>'<div>'+l.filter(p=>p.p===x).map(chip).join('')+'</div>').join('')+'</div><h3>교체 명단 · '+b.length+'명</h3><div class=bench>'+b.map(chip).join('')+'</div><small>선수 이름을 눌러 특징 확인 · 후반 경기 상황과 체력에 따라 자동 교체합니다.</small></section><section>'+finances(s.p)+'<small>연봉은 리그 경기마다 분할 지급 · k는 천 유로</small>'+group('선발',l)+group('교체',b)+group('대기 및 유소년',s.p.filter(p=>!l.includes(p)&&!b.includes(p)))+'</section>'
 }
 function card(p){
  let a=skills(p),best=a.indexOf(Math.max(...a)),trait=['골 결정력이 좋은','패스가 정교한','수비력이 강한','발이 빠른','선방이 뛰어난','피지컬이 뛰어난'][best]
@@ -557,11 +672,11 @@ function proposal(){
  return '<div class=line>'+(e.type===1?'제안 구단　'+origin(e.club):e.type===4?'유소년 공개 테스트':'재계약 검토')+btn(p.n+' · 특징 보기 ›','playerReview()')+coachNote(p,e.type===4)+'</div>'
 }
 function playerReview(){let e=s.events[0];modal(card(e.prospect||s.p[e.n])+btn('결재로 돌아가기','eventPop()','go'))}
-function feed(logs){return logs.map(([m,l,ours,sub])=>sub?'<div class="line switch">'+m+'′ ⇄ '+l+'</div>':'<div class="'+(ours?'blue':'red')+' line">'+m+'′ '+(ours?'득점':'실점')+' · '+l+'</div>').join('')}
+
 const signed=x=>x>0?'+'+x:String(x)
-function impact(r){return '<p>'+r.effect+'<br><small>신뢰도 '+signed(r.trust)+' · 잔액 '+(r.cash>0?'+':'')+money(r.cash)+' · 기대 골 '+r.xg+(r.brand!=null?'<br>명성·인지도 '+signed(r.brand)+' · 성적 연동 수익 '+money(r.gate):'')+'</small></p>'}
+function impact(r){return '<p>'+r.effect+'<br><small>신뢰도 '+signed(r.trust)+' · 잔액 '+(r.cash>0?'+':'')+money(r.cash)+' · 기대 골(우리 · 상대) '+r.xg+(r.brand!=null?'<br>명성·인지도 '+signed(r.brand)+' · 성적 연동 수익 '+money(r.gate):'')+'</small></p>'}
 const resultClose='<div class="resultTop"><button type="button" class="dismiss resultClose" aria-label="경기 결과 닫기" onclick="closePop()">×</button></div>'
-function recap(r){return resultClose+'<small>'+r.title+'</small><h3>'+r.line+'</h3>'+impact(r)+afterCare(r)+grades(r)+'<h3>경기 타임라인</h3>'+feed(r.logs)+report(r)+btn('확인','closePop()','go')}
+function recap(r){return resultClose+'<small>'+r.title+'</small><h3>'+r.line+'</h3>'+impact(r)+review26(r)+grades(r)+afterCare(r)+'<h3>득점과 교체</h3>'+feed(r.logs)+(r.actions?'<details><summary>전체 슈팅 · '+r.actions.length+'회</summary>'+feed(events26(r).filter(e=>e[5]||!e[3]))+'</details>':'')+report(r)+btn('확인','closePop()','go')}
 function recent(){return s.reports.slice(0,8).map((r,i)=>'<div class=line><small>'+r.title+'</small>'+btn(r.line+' ›','showReport('+i+')','plain')+impact(r)+'</div>').join('')}
 
 function showReport(j){modal(recap(s.reports[j]))}
@@ -615,47 +730,20 @@ function coachNote(p,incoming){
 }
 function trainingPanel(){return '<section><h3>훈련 계획</h3><nav>'+['회복','일반','집중'].map((v,i)=>btn(v,'s.train='+i+';render()',s.train===i?'active':'')).join('')+'</nav><small>경기마다 자동 훈련 · '+['체력 +6, 성장 최소','훈련 경험치 +2','훈련 경험치 +5, 체력 −5'][s.train]+' · OVR은 100 XP마다 1씩 오릅니다. 출전 시간과 성장 유형에 따라 추가 경험치를 얻습니다.</small></section>'}
 function game(a,b,own){
- let ids=[a,b],fields=ids.map(i=>i===s.id?lineup():xi(i)),subs=ids.map((id,j)=>id===s.id?bench():roster(id).filter(p=>!fields[j].includes(p))),stats=fields.map(x=>x.map(p=>({p,start:0,end:90,g:0,a:0}))),logs=[],go=[0,0],expected=[0,0],last=0
- function current(i,p){return stats[i].find(q=>q.p===p)}
- let wearing=own?skipper(fields[ids.indexOf(s.id)]):null,captains=new Set(own?[wearing]:[]);for(let time of [56,69,80,90]){
-  let rates=chances(a,b,fields)
-  for(let j=0;j<2;j++){
-   let dt=rates[j]*(time-last)/90;expected[j]+=dt
-   let count=goals(dt);go[j]+=count
-   for(let k=0;k<count;k++){
-    let on=fields[j],choose=(pool,f)=>{let w=pool.map(f),x=Math.random()*w.reduce((n,v)=>n+v,0);return pool.find((p,i)=>(x-=w[i])<=0)||pool.at(-1)}
-    let scorer=choose(on,p=>[0,1,3,6][positions.indexOf(p.p)]*(10+skills(p)[0])),assist=rand(5)?choose(on.filter(p=>p!==scorer&&p.p!=='GK'),p=>skills(p)[1]*(p.p==='MF'?3:1)):null
-    current(j,scorer).g++;if(assist)current(j,assist).a++
-    if(own)logs.push([last+1+rand(time-last),T(ids[j]).n+' · ⚽ '+scorer.n+(assist?' ('+assist.n+')':''),ids[j]===s.id,false,moveNote(scorer,assist,fields[1-j],time)])
-   }
-  }
-  if(time<90)for(let j=0;j<2;j++){
-   let diff=go[j]-go[1-j],t=diff<0?1:diff>0?2:0,desired=diff<0?'FW':diff>0?'DF':'MF',best=null,top=-Infinity
-   for(let q of subs[j])for(let p of fields[j]){
-    if(q.p!==p.p||p.p==='GK'||current(j,p).start>0)continue
-    let v=(p.p===desired?18:0)+(q.f-p.f)*.34+merit(q,t)-merit({...p,pin:false},t)+rand(5)
-    if(v>top){top=v;best=[p,q]}
-   }
-   if(!best)continue
-   let [out,p]=best;fields[j][fields[j].indexOf(out)]=p;subs[j].splice(subs[j].indexOf(p),1);current(j,out).end=time;stats[j].push({p,start:time,end:90,g:0,a:0})
-   if(ids[j]===s.id){
- let captain=skipper(fields[j]);if(out===wearing||p.captain){wearing=captain;captains.add(captain);logs.push([time,'Ⓒ '+captain.n+' 주장 완장 인계',true,true])}
- }
- if(own)logs.push([time,T(ids[j]).n+' · '+out.n+' → '+p.n+' · '+(diff<0?'동점 추격':diff>0?'리드 유지':'체력 보강'),ids[j]===s.id,true])
-  }
-  last=time
- }
+ let ids=[a,b],fields=ids.map(i=>i===s.id?lineup():xi(i)),stats=fields.map(a=>a.map(p=>matchLine(p))),logs=[]
+ const {go,expected,actions,captains,lines}=simulate26(ids,fields,stats,own,logs)
+ function current(j,p){return lines[j].get(p)}
  let notes=[],teams=ids.map((id,j)=>{
  let mine=id===s.id,res=Math.sign(go[j]-go[1-j]),all=roster(id),data=[]
  for(let p of all){
   let v=current(j,p),min=v?v.end-v.start:0
   if(v){
-   let formDay=(rand(11)-5)*.09,def=['DF','GK'].includes(p.p),r=+Math.max(3,Math.min(10,6.45+res*.35+v.g*1.1+v.a*.62+(def?(go[1-j]===0?.68:-go[1-j]*.24):go[j]===0?-.35:0)*min/90+(p.f-85)*.009+formDay)).toFixed(1)
+   let def=['DF','GK'].includes(p.p),{r,why}=grade26(v,min);if(p.p==='GK'){p.saves=(p.saves||0)+v.saves;if(!v.ga)p.cs=(p.cs||0)+1}
    p.x++;p.g+=v.g;p.assists=(p.assists||0)+v.a;p.total=(p.total||0)+r;p.count=(p.count||0)+1
    let k=s.cups[s.cal[s.w].i],bucket=!k?'leagueStat':k.eu?'eStat':null
-   if(bucket){let z=p[bucket]??={g:0,a:0,n:0,score:0,cs:0};z.n++;z.g+=v.g;z.a+=v.a;z.score+=r;if(def&&!go[1-j])z.cs++}
-   let why=own?[res<0?'패배 −0.35':'',def&&go[1-j]?go[1-j]+'실점 −'+(go[1-j]*.24*min/90).toFixed(2):!def&&!go[j]?'무득점 −'+(.35*min/90).toFixed(2):'',p.f<85?'체력 '+p.f+'로 −'+((85-p.f)*.009).toFixed(2):'',formDay<0?'당일 컨디션 '+formDay.toFixed(2):''].filter(Boolean).join(' · ')||'기본 평점 6.45 · 추가 가점 부족':''
-   data.push({why,n:(captains.has(p)?'Ⓒ ':'')+p.n,p:p.p,g:v.g,a:v.a,r,min,sub:v.start,order:stats[j].indexOf(v)})
+   if(bucket){let z=p[bucket]??={g:0,a:0,n:0,score:0,cs:0};z.n++;z.g+=v.g;z.a+=v.a;z.score+=r;if(def&&!v.ga&&min>=60)z.cs++}
+
+   if(own)data.push({why,link:v.link,shots:v.shots,on:v.on,saves:v.saves,ga:v.ga,n:(captains.has(p)?'Ⓒ ':'')+p.n,p:p.p,g:v.g,a:v.a,r,min,sub:v.start,order:stats[j].indexOf(v)})
   }
   let train=mine?s.train:1
   if(!mine||!p.life?.hurt)grow(p,min,[0,2,5][train],mine?s.academy:1,mine)
@@ -665,7 +753,7 @@ function game(a,b,own){
  }
  return {n:T(id).n,stats:data.sort((a,b)=>a.order-b.order)}
  })
- return {x:go[0],y:go[1],rates:expected,logs,teams,notes}
+ return {x:go[0],y:go[1],rates:expected,logs,teams,notes,actions}
 }
 let auto=false
 const renewalFee=p=>p?.life?.loyal<40?80:50
@@ -687,19 +775,19 @@ function recommend(){s.mb=s.b;let d=div(),teams=shuffle([d-1,d,d+1].flatMap(i=>s
  for(let f of [.3,.6,.95]){let c=pool.filter(p=>price(p)<=s.b*f&&!out.some(o=>o.from===p.from&&o.n===p.n)).sort((a,b)=>b.r-a.r||a.a-b.a).slice(0,5);if(c.length)out.push(pick(c))}
  return out.length?out:pool.sort((a,b)=>price(a)-price(b)).slice(0,3)}
 function scout(){scout0();return recommend()}
-function askSeason(){modal('<h2>감독에게 시즌 전체 위임</h2><p>남은 시즌의 모든 결정을 감독이 내립니다. 경기 불이익은 없습니다.</p><p><b>위임 중에는 영입과 임대를 할 수 없습니다.</b> 이적 제안은 거절하고, 행사·스카우트·임대 안건은 보류합니다. 계약은 잔액이 €100k 이상이면 연장합니다. 해임되면 즉시 멈춥니다.</p>'+btn('시즌 위임 시작','delegate(Infinity)','go')+btn('취소','closePop()','dismiss'))}
-function askSkip(){
- modal('<h2>감독에게 6경기 위임</h2><p>감독이 체력에 따라 선발을 돌리고, 기존 훈련 계획을 유지합니다. 이적 제안은 거절하며 계약은 잔액이 €100k 이상이면 연장합니다. 그 외 안건은 비용 없는 선택을 우선합니다.</p><p>위임 경기에는 불이익이 없습니다. 시즌 종료나 해임 시 즉시 멈춥니다.</p>'+btn('위임 시작','delegate()','go')+btn('취소','closePop()','dismiss'))
+function askSeason(){if(!delegationStatus().ok)return alert('위임 조건이 충족되지 않았습니다.');modal('<h2>감독에게 시즌 전체 위임</h2><p>조건 미달 시 위임은 자동 종료됩니다. 남은 시즌의 모든 결정을 감독이 내립니다. 경기 불이익은 없습니다.</p><p><b>위임 중에는 영입과 임대를 할 수 없습니다.</b> 이적 제안은 거절하고, 행사·스카우트·임대 안건은 보류합니다. 계약은 잔액이 €100k 이상이면 연장합니다. 해임되면 즉시 멈춥니다.</p>'+btn('시즌 위임 시작','delegate(Infinity)','go')+btn('취소','closePop()','dismiss'))}
+function askSkip(){if(!delegationStatus().ok)return alert('위임 조건이 충족되지 않았습니다.');
+ modal('<h2>감독에게 6경기 위임</h2><p>조건 미달 시 위임은 자동 종료됩니다. 감독이 체력에 따라 선발을 돌리고, 기존 훈련 계획을 유지합니다. 이적 제안은 거절하며 계약은 잔액이 €100k 이상이면 연장합니다. 그 외 안건은 비용 없는 선택을 우선합니다.</p><p>위임 경기에는 불이익이 없습니다. 시즌 종료나 해임 시 즉시 멈춥니다.</p>'+btn('위임 시작','delegate()','go')+btn('취소','closePop()','dismiss'))
 }
-function delegate(n=6){
+function delegate(n=6){if(!delegationStatus().ok)return alert('위임 조건이 충족되지 않았습니다.');
  let history=[],old=s.b;auto=true
- try{for(let i=0;i<n&&!s.end&&!s.fired;i++){
+ try{for(let i=0;i<n&&delegationStatus().ok;i++){
  let e=s.events[0],action='결재 완료'
  if(e){let yes=e.type===0?s.b>=100:e.type===5;action=['계약 '+(yes?'연장':'만료 예정'),'이적 거절','훈련 유지','휴식','테스트 보류','보수적 목표'][e.type]||'안건 보류';decide(e.type,yes)}
  s.swaps={};s.plan=xi(s.id).filter(p=>p.f<68).length>=2?2:0;s.tac=power(s.match.find(i=>i!==s.id))>power(s.id)+3?2:0
  let r=progressMatch();history.push([r,action])
  }}finally{auto=false;render()}
- modal(resultClose+'<h2>위임 결과 · '+history.length+'경기</h2><p>'+[[1,'승'],[0,'무'],[-1,'패']].map(([v,t])=>history.filter(h=>h[0].res===v).length+t).join(' ')+'</p><small>잔액 변화 '+money(s.b-old)+'</small>'+history.map(([r,a],i)=>'<div class=line><small>'+r.title+' · '+a+'</small>'+btn(r.line+' ›','showReport('+(history.length-1-i)+')','plain')+impact(r)+'</div>').join('')+(s.fired?'해임으로 종료':s.end?'시즌 종료':'')+btn('확인','closePop()','dismiss'))
+ modal(resultClose+'<h2>위임 결과 · '+history.length+'경기</h2><p>'+[[1,'승'],[0,'무'],[-1,'패']].map(([v,t])=>history.filter(h=>h[0].res===v).length+t).join(' ')+'</p><small>잔액 변화 '+money(s.b-old)+'</small>'+history.map(([r,a],i)=>'<div class=line><small>'+r.title+' · '+a+'</small>'+btn(r.line+' ›','showReport('+(history.length-1-i)+')','plain')+impact(r)+'</div>').join('')+(s.fired?'해임으로 종료':s.end?'시즌 종료':!delegationStatus().ok?'위임 조건 미달 · 직접 운영으로 전환':'')+btn('확인','closePop()','dismiss'))
 }
 function progressMatch0(){let r=resolveRound(s.cal[s.w]);s.fired=s.b<0||s.t<=0;if(!s.fired){advance();if(!s.end)agenda();else if(s.b<0||s.t<=0)s.fired=true}return r}
 function clubPlayer(i,j){if(i===s.id)return profile(j);modal(card(roster(i)[j])+btn('선수단으로','info('+i+')','dismiss'))}
@@ -725,7 +813,7 @@ function teamList(){
  let c=+$('country').value,d=startDiv(),arr=chosenGroups(c)[d].split('|'),custom=$('mode').value==='create'
  $('club').disabled=!custom;$('pickbox').hidden=custom
  $('pick').innerHTML=arr.map(n=>'<option value="'+n+'">'+n+(REAL[n]?' · 실명 '+REAL[n].length:' · 가상')+'</option>').join('')
- gallery(c);$('preview').innerHTML='<small>'+arr.length+'개 구단 · '+(custom?arr.at(-1)+' 자리에서 창단':'기존 구단 인수')+'<br>'+ (c===6?'2025 MLS · 단일 순위표와 상위 16팀 플레이오프':honors[c].slice(1).join(' · '))+'<br>지역 리그는 부별 선택한 한 조만 진행합니다.</small>'
+ gallery(c);$('preview').innerHTML='<small>'+arr.length+'개 구단 · '+(custom?arr.at(-1)+' 자리에서 창단':'기존 구단 인수')+'<br>'+ (c===6?'2026 MLS · 단일 순위표와 상위 16팀 플레이오프':honors[c].slice(1).join(' · '))+'<br>지역 리그는 부별 선택한 한 조만 진행합니다.</small>'
 }
 function preview(){if($('sdiv'))return;gallery(+$('country').value)}
 function nickname(){
@@ -747,6 +835,7 @@ const ratingCache=new Map()
 function seasonRating(n,j){
  const key=n+'#'+j
  if(ratingCache.has(key))return ratingCache.get(key)
+ if(active26){let value=new26Rating(key,REAL[n][j],tierFor(n),n);ratingCache.set(key,value);return value}
  let raw=REAL[n][j],age=raw[2],gk=raw[1]===0,estimate=adjusted(raw,tierFor(n),n)
  let years=new Map()
  for(let [y,t,d,a,g,b,v,st] of playerYears[key]||[]){
@@ -779,7 +868,7 @@ function euroSetup(cup){
  let taken=new Set(),local=new Set(data[s.c][0].split('|')),cut=s.c===5?2:s.c===4?3:4
  continental.forEach((names,i)=>{
  let list=names.slice(),name=[ucl,uel][i]
- if(s.year>2025){
+ if(s.year>s.baseYear){
   let home=s.l[0].slice(i?cut:0,i?cut+2:cut).map(id=>T(id).n)
   list=[...new Set([...home,...list.filter(n=>!local.has(n)),...data.slice(0,6).flatMap(l=>l[0].split('|')).filter(n=>!local.has(n))])].filter(n=>!taken.has(n)).slice(0,36)
  }
@@ -828,7 +917,7 @@ function onSeasonEnd(){
  function star({v}){return v.score/v.n+v.g*.027+v.a*.023+v.cs*.018}
  for(let [id,t] of s.db.entries())for(let p of (id===s.id?s.p:t.players||[])){
   if(p.count>=6&&(s.l[0].includes(id)||p.eStat))all.push({id,p,v:{n:p.count,score:p.total,g:p.g,a:p.assists||0,cs:p.leagueStat?.cs||0}})
-  if(p.count&&active.has(id))(p.timeline??=[]).push([s.year,t.n,p.r,'게임'])
+  if((p.count||id===s.id)&&active.has(id))(p.timeline??=[]).push([s.year,t.n,p.r,'게임'])
  }
  for(let k of s.cups.filter(k=>k.eu)){
   let pool=all.filter(z=>k.pool.includes(z.id)&&z.p.eStat).map(z=>({...z,v:z.p.eStat}))
@@ -845,13 +934,7 @@ function onSeasonEnd(){
 function awardPanel(){
  return '<section><small>SEASON HONOURS</small><h2>개인상</h2><small>현재 진행한 리그와 유럽 대회 참가자 기준 · 일반상 +€85k / 명성·인지도 +2, 세계상 +€450k / +8 · 시즌 순위에 따라 추가 정산</small>'+((s.awards||[]).map((a,i)=>'<details '+(!i?'open':'')+'><summary>'+a.year+' · 정산 '+money(a.cash)+' · 수상 +'+a.rep+' / 성적 '+signed(a.delta)+'</summary>'+a.prizes.map(([t,n,c,m,v])=>'<div class="line '+(m?'me':'')+'"><small>'+t+'</small>'+n+' · '+c+'<small>'+v+'</small></div>').join('')+'</details>').join('')||'<p>시즌 종료 후 수상자가 발표됩니다.</p>')+'</section>'
 }
-function moveNote(p,a,rivals,time){
- let df=rivals.filter(v=>v.p==='DF'),g=rivals.find(v=>v.p==='GK'),threat=skills(p),gap=v=>threat[3]-skills(v)[3]+(p.f-v.f)*.18
- let mark=(df.length?df:rivals).slice().sort((v,w)=>gap(w)-gap(v))[0]
- let route=a?(skills(a)[1]>skills(mark)[2]?'수비 사이로 찔러 준 공을':'측면에서 뒤로 내준 공을'):''
- let run=gap(mark)>3?'뒷공간을 선점해':threat[5]>skills(mark)[5]?'몸싸움을 버티고':'한 걸음 물러서서 슈팅 각을 열고'
- return (a?a.n+'의 '+(route.startsWith('수비')?'침투 패스':'컷백')+'에 맞춰 ':'')+p.n+' 선수가 '+mark.n+' 앞에서 '+run+' '+(g?g.n+'의 '+(threat[0]>skills(g)[4]?'반대편으로':'손이 닿지 않는 구석으로'):'골문으로')+' 마무리했습니다. '+(mark.f<70?'수비 체력이 '+mark.f+'까지 떨어졌습니다.':gap(mark)>3?'속도와 체력 차이가 뒷공간 싸움을 갈랐습니다.':'수비수가 공과 사람을 동시에 보지 못한 장면입니다.')
-}
+
 function report(r){
  let t=r.teams.find(t=>t.n===s.n),low=t?.stats.filter(x=>x.min>=25&&x.r<6.5).sort((a,b)=>a.r-b.r).slice(0,3)||[]
  let goals=r.logs.filter(x=>x[4])
@@ -860,15 +943,15 @@ function report(r){
 }
 function veteranPanel(){
  if(s.c>=6||!windowName())return ''
- let p=s.p.filter(x=>x.a>=33&&x.a<37&&!x.life?.hurt&&!x.y&&x.loan==null&&!x.pin&&!x.captain&&s.p.filter(v=>v.p===x.p&&!v.y).length>({GK:2,DF:6,MF:6,FW:4})[x.p])
- return !p.length?'':'<section><small>OVERSEAS DESK</small><h3>베테랑 해외 이적</h3><small>33~36세 · 부상, 주장, 고정 선발, 임대, 인원 부족 포지션 제외</small>'+p.map(x=>'<div class=line>'+x.n+' · '+x.a+'세 '+btn('MLS','offerAbroad('+s.p.indexOf(x)+',6)')+btn('사우디','offerAbroad('+s.p.indexOf(x)+',7)')+'</div>').join('')+'</section>'
+ let p=s.p.filter(abroadOK)
+ return !p.length?'':'<section><small>OVERSEAS DESK</small><h3>베테랑 해외 이적</h3><small>최근 시즌 OVR 3 이상 하락 · 부상, 주장, 고정 선발, 임대, 인원 부족 포지션 제외</small>'+p.map(x=>'<div class=line>'+x.n+' · '+x.a+'세 · OVR −'+declining(x)+' '+btn('MLS','offerAbroad('+s.p.indexOf(x)+',6)')+btn('사우디','offerAbroad('+s.p.indexOf(x)+',7)')+'</div>').join('')+'</section>'
 }
-function offerAbroad(i,c){
+function offerAbroad(i,c){if(!abroadOK(s.p[i])||![6,7].includes(c))return;
  let p=s.p[i],dest=data[c][0].split('|')[(i+s.year)%data[c][0].split('|').length]
  modal('<h2>'+dest+'</h2>'+card(p)+coachNote(p,false)+btn('매각 +'+money(value(p)),'sellAbroad('+i+','+c+')','go')+btn('잔류','closePop()','dismiss'))
 }
 function sellAbroad(i,c){
- let p=s.p[i];if(!p||p.life?.hurt||p.life?.retiring||p.a<33||p.captain||p.pin||p.loan!=null||!windowName())return
+ let p=s.p[i];if(!abroadOK(p)||![6,7].includes(c))return
  let dest=data[c][0].split('|')[(i+s.year)%data[c][0].split('|').length],fee=value(p)
  logMove(p,s.n,dest,fee,'해외 이적');if(p.ref)(s.claim??={})[refKey(p)]=true;s.b+=fee;s.p.splice(i,1);s.swaps={};s.h.unshift(s.year+' · '+p.n+' → '+dest+' · '+money(fee))
  ;(s.exports??=[]).push([p.n,c,dest,s.year,fee,p.r])
@@ -1186,6 +1269,86 @@ function afterCare(r){
  return '<div class="advice"><b>경기 운영 보고</b><small>'+(o.home?'관중 '+o.seats.toLocaleString()+'명 · 입장 수입 '+money(o.earned):'원정 경기')+' · 유지비 −'+money(o.maint)+(o.support?' · 후원 +'+money(o.support):'')+(o.debt?' · 대출 상환 −'+money(o.debt):'')+'</small>'+(r.notes||[]).map(n=>'<div class="line">'+n+'</div>').join('')+'</div>'
 }
 
+// v2.6 keeps pre-update references intact. Use the new index only for new careers.
+let active26=false
+const prior26=new Map(),reg26=new Map()
+function setup26(){
+ if(active26)return
+ const prev={...REAL},years={...playerYears},moves={...careers}
+ for(const rows of Object.values(season26.clubs))for(let row of rows){
+  const link=row[8]
+  if(link)prior26.set(link.join('#'),seasonRating(...link))
+ }
+ ratingCache.clear()
+ for(const source of [REAL,playerYears,careers])for(const key in source)delete source[key]
+ data.splice(0,data.length,...season26.groups)
+ Object.assign(zones,season26.regional)
+ continental.splice(0,continental.length,...season26.cups)
+ tiers.clear();atlas.length=0
+ data.forEach((l,c)=>l.forEach((v,d)=>{
+  if(!v)return
+  let z=regions[c][d]
+  ;(z?zones[z]:[v]).forEach((names,g)=>names.split('|').forEach(n=>{atlas.push({n,c,d,g,z});tiers.set(n,d)}))
+ }))
+ for(let [n,rows] of Object.entries(season26.clubs)){
+  REAL[n]=rows.map(([name,j,a,apps,g,h,sv,st,link],i)=>{
+   const key=n+'#'+i,old=link?.join('#')
+   if(link){
+    careers[key]=moves[old]||[]
+    playerYears[key]=years[old]||[]
+    reg26.set(key,[link[0],prior26.get(old)])
+   }
+   return [name,j,a,apps,g,h,0,0,-1,-1,-1,-1,-1,0,sv,st]
+  })
+ }
+ teamsIndex.splice(0,teamsIndex.length,...Object.keys(REAL))
+ active26=true
+}
+function new26Rating(key,row,d,n){
+ const [,j,a,apps,g,h,,, , , , , , ,sv,st]=row,old=reg26.get(key)?.[1]
+ const seasonScale=data[6][0].split('|').includes(n)?1:2
+ let equivalent=row.slice();for(let i of [3,4,5,14,15])equivalent[i]*=seasonScale
+ let current=adjusted(equivalent,d,n)
+ if(old==null)return current
+ let w=Math.min(.74,.24+apps*.028),trend=Math.round((current-old)*w)
+ if(a>=(j===0?35:33))trend=Math.min(-1,trend)
+ return Math.max(20,Math.min(96,old+Math.max(-5,Math.min(a<24?8:5,trend))))
+}
+function sync26(){
+ if(!s)return
+ if((s.schema||0)>26)throw Error('새 버전이 필요한 저장 기록입니다.')
+ s.schema=26;s.baseYear??=2025
+ s.reports??=[];s.archive??=[];s.events??=[];s.games??=[];s.h??=[];s.swaps??={}
+ s.train??=1;s.academy??=1;s.fame??=10;s.rep??=20
+ s.market??=[];s.claim??={};s.news??=[];s.out??=[];s.locks??={};s.counter??={}
+ if(s.baseYear===2026)setup26()
+ lifeInit();depthCover()
+}
+function versionPanel(){
+ modal(resultClose.replace('경기 결과','업데이트')+'<small>THE OWNER　/　2.6</small><h2>커리어와 업데이트</h2><p>현재 명단 기준 '+s.baseYear+'년 · 진행 시즌 '+s.year+'년</p><p>경기 엔진과 경영 규칙은 기존 커리어에도 적용됩니다. 이전 경기의 평점은 당시 기록을 유지합니다.</p><p>새 커리어는 2026년 12월 명단으로 시작합니다. 새 구단을 확정하면 현재 저장 슬롯을 교체합니다.</p>'+btn('기존 커리어 계속','closePop()','go')+btn('2026 새 커리어 설정','begin26()'))
+}
+function begin26(){
+ if(!confirm('새 커리어 설정 화면으로 이동할까요? 시작을 확정하기 전까지 기존 기록은 유지됩니다.'))return
+ closePop();setup26();intro()
+ A.insertAdjacentHTML('afterbegin',btn('← 기존 커리어로 돌아가기','location.reload()','dismiss'))
+}
+function delegationStatus(){
+ let minimum=stake()*3,net=s.b-office().bank
+ return {ok:!s.end&&!s.fired&&(s.t>=90||net>=minimum),minimum,net}
+}
+function delegationUI(){
+ let {ok,minimum,net}=delegationStatus()
+ return '<div class="delegate26"><small>감독 위임 '+(ok?'가능':'잠김')+' · 신뢰 90% 이상 또는 순자금 '+money(minimum)+' 이상<br>현재 신뢰 '+s.t+'% · 순자금 '+money(net)+' (잔액 − 남은 상환액)</small>'+(ok?btn('6경기 위임','askSkip()','delegate')+btn('시즌 전체 위임','askSeason()','delegate'):'')+'</div>'
+}
+function declining(p){
+ let last=p.timeline?.at(-1),old=last&&last[0]===s.year-1?last[2]:null
+ if(old==null&&s.baseYear===2026&&s.year===2026)old=reg26.get(refKey(p))?.[1]
+ return Math.max(0,(old??p.startOVR??p.r)-p.r)
+}
+function abroadOK(p){
+ return !!p&&s.c<6&&!!windowName()&&declining(p)>=3&&!p.life?.retiring&&!p.life?.hurt&&!p.y&&p.loan==null&&!p.pin&&!p.captain&&s.p.filter(v=>v.p===p.p&&!v.y&&!v.life?.hurt).length>({GK:2,DF:6,MF:6,FW:4})[p.p]
+}
+
 function restore(opponents,bin,offset){
  let view=new DataView(bin.buffer);for(let rows of Object.values(past))for(let row of rows)if(row[4]!=null)row[4]=range(row[4]).map(()=>{
  let v=view.getUint32(offset,true);offset+=4;return [[v>>10&31,v>>15&15,row[0]+(v>>19&1)].map(x=>String(x).padStart(2,'0')).join('/'),opponents[v&1023],v>>20&15,v>>24&15,v>>28?'H':'A']})
@@ -1193,4 +1356,4 @@ function restore(opponents,bin,offset){
 }
 let ready=false
 const loadHistory=(async()=>{try{restore(opponents,Uint8Array.from(atob(results64),c=>c.charCodeAt(0)),0);ready=true}catch(e){A.innerHTML=head+'<section>기록을 불러오지 못했습니다. 일반판을 최신 브라우저에서 열어 주세요.</section>';return}
-s=await Owner.start(key);if(s){view=div();render()}else intro()})()
+s=await Owner.start(key);if(s){try{sync26();view=div();render()}catch(e){console.error(e);A.innerHTML=head+'<section>이 기록을 열 수 없습니다. 최신 페이지를 다시 열어 주세요.</section>'}}else intro()})()

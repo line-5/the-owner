@@ -104,5 +104,34 @@ const Owner=(()=>{
    return new Promise(()=>{})
   }
  }
+ // Announce upgrades without forcing users off a live match or discarding pending saves.
+ const build=Number(document.querySelector('meta[name=owner-release]')?.content)
+ let polling=false,lastPoll=0
+ async function checkVersion(force=false){
+  if(!build||location.protocol==='file:'||polling||document.hidden||(!force&&Date.now()-lastPoll<60000))return
+  polling=true;lastPoll=Date.now()
+  try{
+   let url=new URL('./index.html',location.href)
+   url.searchParams.set('check',String(Math.floor(Date.now()/60000)))
+   const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const remote=Number((await response.text()).match(/<meta name="owner-release" content="(\d+)"/)?.[1])
+   if(remote>build&&!el('ownerUpdate')){
+    const button=document.createElement('button');button.id='ownerUpdate';button.className='active';button.textContent='업데이트 적용'
+    button.onclick=async()=>{
+     if(pending&&!blocked)await flush()
+     if(pending||writing||blocked){show('저장 상태를 확인한 뒤 업데이트하세요.');return}
+     let next=new URL(location.pathname,location.origin);next.searchParams.set('v',remote)
+     location.replace(next.href)
+    }
+    btn.after(button)
+   }
+  }catch{}finally{polling=false}
+ }
+ if(build&&location.protocol!=='file:'){
+  addEventListener('pageshow',()=>checkVersion(true))
+  document.addEventListener('visibilitychange',()=>checkVersion())
+  setInterval(()=>checkVersion(),180000)
+ }
  return {start,save}
 })()
