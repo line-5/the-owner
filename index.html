@@ -38,6 +38,39 @@
 .shirtName{background:#081e22d9;font-size:clamp(10px,2.7vw,13px);padding:2px 4px;max-width:100%;border-radius:4px;overflow-wrap:anywhere}
 .detail24{color:#ebffcf;font-size:11px;min-height:15px}
 #rateInfo{background:#101924;color:#cadce8;padding:10px;border-radius:9px;font-size:13px;margin:6px 0 13px}
+#app>nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#app>nav.officeMenu{grid-template-columns:repeat(4,1fr) 1.55fr}
+.officeHero,.arena,.tribute{background:radial-gradient(ellipse at 98% -20%,#394d37,transparent 64%),linear-gradient(115deg,#192535,#111925);border-color:#36483f}
+.officeHero h2{font-size:clamp(28px,4.2vw,42px);letter-spacing:-1px;margin:3px 0 14px;font-variant-numeric:tabular-nums}
+.officeHero>small,.tribute>small:first-child{color:#c0fc61;letter-spacing:1.8px;font-weight:700}
+.officeHero span{color:#d4deed;font-size:14px}
+.trustBars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:13px}
+.trustBars b{float:right}
+.trustBars i,.trustBars u{display:block;background:#394754;height:6px;border-radius:6px;margin-top:7px}
+.trustBars u{background:#b8f971}
+.trustBars div:nth-child(2) u{background:#66dbce}
+.trustBars div:last-child u{background:#83b9fc}
+.officeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.officeGrid section{margin:0}
+.officeRow{border-top:1px solid #324050;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;font-variant-numeric:tabular-nums}
+.officeRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.officeRow small{margin-top:4px}
+.officeGrid button,.officeRow button{padding:10px 12px;font-size:13px;margin:2px 0;flex-shrink:0}
+.officeGrid h3:not(:first-child){margin-top:22px}
+.officeGrid section>small{margin-top:8px}
+.arena{padding:18px;border-radius:13px;border:1px solid #36483f}
+.arena p{margin:5px 0 0;color:#ced8e4;font-size:13px}
+.tribute{background:radial-gradient(ellipse at 80% 0%,#534124,transparent 70%),#191f29}
+.tribute h2,.tribute b,.tribute strong,.tribute>small:first-child{color:#f1ce8f}
+.lifeStrip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-top:14px;padding:10px 13px;border:1px solid #2f4151;border-radius:13px;background:#16202b}
+.lifeStrip button{font-size:13px;padding:4px 0;color:#c0fc61}
+.lifeStrip button+button{color:#ffca85}
+@media(max-width:750px){.officeGrid{grid-template-columns:minmax(0,1fr)}.officeRow{font-size:14px;flex-wrap:wrap}.officeRow small{font-size:12px}.officeHero span{font-size:12px}.trustBars{gap:12px;font-size:12px}.officeGrid section,.officeHero{padding:15px}#app>nav button{font-size:clamp(11px,3.15vw,14px);padding:12px 0;min-width:0}#app>nav{gap:3px}.officeGrid button,.officeRow button{padding:10px 8px;font-size:12px}.officeHero h2{margin-bottom:5px}.trustBars{margin-top:8px}}
+.trustBars i{width:100%;clip-path:none;margin:7px 0 0;overflow:hidden}
+.trustBars u{margin:0}
+#app>nav:first-of-type{margin-top:12px}
+.officeHero span{font-variant-numeric:tabular-nums}
+.trustBars i{position:relative}.trustBars u{position:absolute;top:0;left:0}
 </style><div class="row" style="width:min(1040px,94%);margin:16px auto 0"><small id="accountStatus">비회원 · 이 브라우저에 저장</small><button id="accountButton">로그인</button></div>
 <dialog id="accountDialog"><form id="accountForm" style="width:min(340px,75vw)"><div class="row"><strong>THE OWNER</strong><button type="button" onclick="this.closest('dialog').close()">닫기</button></div>
 <h2>구단주 로그인</h2><p>다른 기기에서도 내 구단을 이어서 운영하세요.</p>
@@ -46,4 +79,4 @@
 <label>이메일<input id="mailInput" type="email" required autocomplete="username" style="width:100%"></label>
 <label>비밀번호<input id="passInput" type="password" required autocomplete="current-password" placeholder="회원가입 시 8자 이상" style="width:100%"></label>
 <p role="status" id="authNote"></p><div class="row"><button class="go" value="login">로그인</button><button value="signup">회원가입</button></div></form></dialog>
-<script src="./config.js"></script><script src="./account.js?v=google1"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./world.js"></script><script src="./careers.js"></script><script src="./game.js?v=24"></script></html>
+<script src="./config.js"></script><script src="./account.js?v=google1"></script><main id="app"></main><dialog id="pop"></dialog><script src="./data.js"></script><script src="./world.js"></script><script src="./careers.js"></script><script src="./game.js?v=25"></script></html>
